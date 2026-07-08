@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Secure Checkout</title>
+  <meta name="description" content="Enter shipping address and select a payment method for premium delivery.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Checkout Section -->
+  <section class="py-5 mt-5">
+    <div class="container pt-4">
+      <h1 class="display-4 fw-bold text-white mb-5">Checkout</h1>
+
+      <form onsubmit="handlePlaceOrder(event)" class="row g-5">
+        <!-- Input Details -->
+        <div class="col-lg-8" data-aos="fade-right">
+          <!-- Billing -->
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle mb-4">
+            <h4 class="text-white mb-4"><i class="far fa-id-card text-warning me-2"></i> Client Identity</h4>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="text-secondary small mb-1">Full Name</label>
+                <input type="text" id="bill-name" class="form-control bg-transparent border-secondary text-white" required placeholder="John Doe">
+              </div>
+              <div class="col-md-6">
+                <label class="text-secondary small mb-1">Email Address</label>
+                <input type="email" id="bill-email" class="form-control bg-transparent border-secondary text-white" required placeholder="john@example.com">
+              </div>
+              <div class="col-md-12">
+                <label class="text-secondary small mb-1">Phone Contact</label>
+                <input type="tel" id="bill-phone" class="form-control bg-transparent border-secondary text-white" required placeholder="+1 (555) 019-2834">
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping -->
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle mb-4">
+            <h4 class="text-white mb-4"><i class="fas fa-truck-fast text-warning me-2"></i> Delivery Location</h4>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="text-secondary small mb-1">Street Address</label>
+                <input type="text" id="ship-address" class="form-control bg-transparent border-secondary text-white" required placeholder="72 Luxury Boulevard, Suite 500">
+              </div>
+              <div class="col-md-6">
+                <label class="text-secondary small mb-1">City</label>
+                <input type="text" id="ship-city" class="form-control bg-transparent border-secondary text-white" required placeholder="New York">
+              </div>
+              <div class="col-md-3">
+                <label class="text-secondary small mb-1">Country</label>
+                <input type="text" id="ship-country" class="form-control bg-transparent border-secondary text-white" required placeholder="United States">
+              </div>
+              <div class="col-md-3">
+                <label class="text-secondary small mb-1">ZIP / Postal Code</label>
+                <input type="text" id="ship-zip" class="form-control bg-transparent border-secondary text-white" required placeholder="10001">
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle">
+            <h4 class="text-white mb-4"><i class="far fa-credit-card text-warning me-2"></i> Secure Payment Gateway</h4>
+            
+            <div class="d-flex flex-column gap-3">
+              <label class="d-flex align-items-center p-3 border border-secondary-subtle rounded-3 hover-bg-glass cursor-pointer">
+                <input type="radio" name="payment-method" value="Credit Card" checked class="me-3" onchange="toggleCardInputs(true)">
+                <div>
+                  <div class="text-white small fw-bold">Credit / Debit Card</div>
+                  <div class="text-muted extra-small">Visa, Mastercard, American Express (Processed via Stripe)</div>
+                </div>
+              </label>
+
+              <div id="card-fields-container" class="p-3 border border-secondary-subtle rounded-3 bg-secondary bg-opacity-25 mb-2">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="text-secondary extra-small mb-1">Card Number</label>
+                    <input type="text" class="form-control bg-transparent border-secondary text-white small" placeholder="4111 2222 3333 4444" id="card-num">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="text-secondary extra-small mb-1">Expiration Date</label>
+                    <input type="text" class="form-control bg-transparent border-secondary text-white small" placeholder="MM/YY" id="card-exp">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="text-secondary extra-small mb-1">Security Code (CVV)</label>
+                    <input type="password" class="form-control bg-transparent border-secondary text-white small" placeholder="•••" id="card-cvv">
+                  </div>
+                </div>
+              </div>
+
+              <label class="d-flex align-items-center p-3 border border-secondary-subtle rounded-3 hover-bg-glass cursor-pointer">
+                <input type="radio" name="payment-method" value="Crypto Asset" class="me-3" onchange="toggleCardInputs(false)">
+                <div>
+                  <div class="text-white small fw-bold">Digital Crypto Tokens</div>
+                  <div class="text-muted extra-small">Pay with USDC / BTC / ETH via Web3 Wallet</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="col-lg-4" data-aos="fade-left">
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle">
+            <h4 class="text-white fw-bold mb-4">Order Summary</h4>
+            
+            <div id="summary-items-list" class="mb-4" style="max-height: 240px; overflow-y: auto;">
+              <!-- Loaded via state calculations -->
+            </div>
+
+            <hr class="border-secondary-subtle my-3">
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary small">Cart Subtotal</span>
+              <span class="text-white small fw-bold" id="sum-subtotal">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 text-success" id="sum-discount-row" style="display:none !important;">
+              <span class="small">Coupon Discount</span>
+              <span class="small fw-bold" id="sum-discount">-$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary small">Delivery Express</span>
+              <span class="text-white small fw-bold" id="sum-shipping">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-4">
+              <span class="text-secondary small">Estimated Tax (8%)</span>
+              <span class="text-white small fw-bold" id="sum-tax">$0.00</span>
+            </div>
+
+            <hr class="border-secondary-subtle my-3">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <span class="text-white fw-bold">Grand Total</span>
+              <span class="text-warning fs-3 fw-bold" id="sum-total">$0.00</span>
+            </div>
+
+            <button type="submit" class="btn-premium-primary w-100 text-center">Place Order</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html?category=Audio" class="footer-link">Audio Devices</a></li>
+            <li><a href="products.html?category=Wearables" class="footer-link">Wearables</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+            <li><a href="services.html" class="footer-link">Our Services</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- State logic -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Validate that cart has items, otherwise redirect
+      const cart = CartSystem.getCart();
+      if (cart.length === 0) {
+        window.location.href = 'cart.html';
+        return;
+      }
+
+      renderOrderSummary();
+    });
+
+    function renderOrderSummary() {
+      const cart = CartSystem.getCart();
+      const calcs = CartSystem.getCalculations();
+      
+      // Render item blocks in summary
+      const itemsList = document.getElementById('summary-items-list');
+      itemsList.innerHTML = '';
+
+      cart.forEach(item => {
+        const itemHTML = `
+          <div class="d-flex align-items-center justify-content-between py-2 border-bottom border-secondary-subtle">
+            <div class="d-flex align-items-center">
+              <img src="${item.image}" alt="${item.name}" style="width:40px; height:40px; object-fit:cover;" class="rounded border border-secondary-subtle me-2">
+              <div>
+                <div class="text-white small fw-bold" style="max-width: 160px; white-space: nowrap; overflow:hidden; text-overflow: ellipsis;">${item.name}</div>
+                <div class="text-muted extra-small">Qty: ${item.quantity} | Size: ${item.size}</div>
+              </div>
+            </div>
+            <div class="text-white small fw-bold">$${(item.price * item.quantity).toFixed(2)}</div>
+          </div>
+        `;
+        itemsList.insertAdjacentHTML('beforeend', itemHTML);
+      });
+
+      // Update numbers
+      document.getElementById('sum-subtotal').textContent = `$${calcs.subtotal.toFixed(2)}`;
+      document.getElementById('sum-shipping').textContent = calcs.shipping === 0 ? 'FREE' : `$${calcs.shipping.toFixed(2)}`;
+      document.getElementById('sum-tax').textContent = `$${calcs.tax.toFixed(2)}`;
+      document.getElementById('sum-total').textContent = `$${calcs.total.toFixed(2)}`;
+
+      if (calcs.discount > 0) {
+        document.getElementById('sum-discount-row').style.display = 'flex';
+        document.getElementById('sum-discount').textContent = `-$${calcs.discount.toFixed(2)}`;
+      }
+    }
+
+    function toggleCardInputs(show) {
+      const container = document.getElementById('card-fields-container');
+      const inputs = container.querySelectorAll('input');
+      
+      if (show) {
+        container.style.display = 'block';
+        inputs.forEach(i => i.required = true);
+      } else {
+        container.style.display = 'none';
+        inputs.forEach(i => {
+          i.required = false;
+          i.value = '';
+        });
+      }
+    }
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      
+      const billing = {
+        name: document.getElementById('bill-name').value,
+        email: document.getElementById('bill-email').value,
+        phone: document.getElementById('bill-phone').value
+      };
+
+      const shipping = {
+        address: document.getElementById('ship-address').value,
+        city: document.getElementById('ship-city').value,
+        country: document.getElementById('ship-country').value,
+        zip: document.getElementById('ship-zip').value
+      };
+
+      const paymentRadio = document.querySelector('input[name="payment-method"]:checked');
+      const paymentMethod = paymentRadio ? paymentRadio.value : 'Credit Card';
+
+      // Save order
+      const orderId = CartSystem.placeOrder(billing, shipping, paymentMethod);
+
+      if (orderId) {
+        // Redirect to orders page with track parameters
+        window.location.href = `orders.html?track=${orderId}`;
+      }
+    }
+  </script>
+</body>
+</html>

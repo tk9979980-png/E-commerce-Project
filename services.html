@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Premium Concierge Services</title>
+  <meta name="description" content="Explore Aether's exclusive global services, extended warranties, and concierge support.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Support Chat Frame overlay styling */
+    .support-chat-wrapper {
+      position: fixed;
+      bottom: 90px;
+      right: 30px;
+      width: 350px;
+      height: 450px;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    .support-chat-wrapper.active {
+      display: flex;
+    }
+    .chat-header {
+      background: var(--primary-gradient);
+      padding: 15px;
+      color: white;
+    }
+    .chat-body {
+      background: var(--bg-secondary);
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .chat-bubble {
+      max-width: 80%;
+      padding: 10px;
+      border-radius: var(--border-radius-sm);
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .chat-bubble.bot {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      align-self: flex-start;
+    }
+    .chat-bubble.user {
+      background: var(--primary);
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+    .chat-footer {
+      background: var(--bg-tertiary);
+      padding: 10px;
+      border-top: 1px solid var(--glass-border);
+    }
+    
+    .chat-trigger-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 90px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 4px 15px var(--primary-glow);
+      border: none;
+      transition: var(--transition-smooth);
+    }
+    .chat-trigger-btn:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium active" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded active text-warning">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Services Header -->
+  <section class="pt-5 mt-5">
+    <div class="container pt-4 text-center">
+      <span class="badge bg-secondary bg-opacity-25 border border-secondary text-warning mb-3 px-3 py-2 text-uppercase font-monospace tracking-widest" data-aos="fade-down">Aether Concierge</span>
+      <h1 class="display-3 fw-bold text-white mb-3" data-aos="zoom-in">Elite Care & Logistics</h1>
+      <p class="lead text-secondary mx-auto" style="max-width: 650px;" data-aos="fade-up" data-aos-delay="200">
+        We provide post-purchase care and express distribution systems structured around the values of convenience, trust, and luxury horology.
+      </p>
+    </div>
+  </section>
+
+  <!-- Service Cards -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="premium-card premium-glass p-5 text-center h-100 border border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-4 d-inline-block text-warning mb-4"><i class="fas fa-truck-fast fs-2"></i></div>
+            <h3 class="text-white mb-3">Priority Delivery</h3>
+            <p class="text-secondary small m-0">Express air courier mapping ensures secure arrivals to any destination worldwide. Signature validation required on delivery.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="premium-card premium-glass p-5 text-center h-100 border border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-4 d-inline-block text-warning mb-4"><i class="fas fa-shield-halved fs-2"></i></div>
+            <h3 class="text-white mb-3">Concierge Warranty</h3>
+            <p class="text-secondary small m-0">Every smart watch and acoustic hardware includes a 2-year warranty covering full components restoration, or exchange.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="premium-card premium-glass p-5 text-center h-100 border border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-4 d-inline-block text-warning mb-4"><i class="fas fa-headset fs-2"></i></div>
+            <h3 class="text-white mb-3">24/7 Client Desk</h3>
+            <p class="text-secondary small m-0">Our professional support desk is open continuously for custom specifications adjustments, order changes, or tracking inquiries.</p>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="premium-card premium-glass p-5 text-center h-100 border border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-4 d-inline-block text-warning mb-4"><i class="fas fa-lock fs-2"></i></div>
+            <h3 class="text-white mb-3">Encrypted Payments</h3>
+            <p class="text-secondary small m-0">100% secure payment interfaces. We accept major card credentials, secure UPI transfers, and cryptographic token verification.</p>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="premium-card premium-glass p-5 text-center h-100 border border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-4 d-inline-block text-warning mb-4"><i class="fas fa-arrow-rotate-left fs-2"></i></div>
+            <h3 class="text-white mb-3">Complimentary Returns</h3>
+            <p class="text-secondary small m-0">Not entirely satisfied with your configuration? Return standard purchases within 30 days using pre-paid shipping labels.</p>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="premium-card premium-glass p-5 text-center h-100 border border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-4 d-inline-block text-warning mb-4"><i class="fas fa-gift fs-2"></i></div>
+            <h3 class="text-white mb-3">Luxury Packaging</h3>
+            <p class="text-secondary small m-0">Select orders are packaged inside handcrafted wood cases with leather enclosures, making them gift-ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="py-5 bg-secondary-subtle bg-opacity-10 border-top border-secondary-subtle">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 text-white fw-bold">Support FAQ</h2>
+        <p class="text-muted">Standard guidelines for our international clients</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion accordion-flush" id="faqAccordionPage">
+            <div class="accordion-item bg-transparent border-bottom border-secondary-subtle">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq-p1">
+                  Do you ship to remote regions?
+                </button>
+              </h2>
+              <div id="faq-p1" class="accordion-collapse collapse" data-bs-parent="#faqAccordionPage">
+                <div class="accordion-body text-secondary small py-3">
+                  Yes, our priority logistic mapping reaches over 180 countries. Any import duties are calculated automatically at checkout to prevent unexpected delays.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary-subtle">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq-p2">
+                  How can I activate my product warranty?
+                </button>
+              </h2>
+              <div id="faq-p2" class="accordion-collapse collapse" data-bs-parent="#faqAccordionPage">
+                <div class="accordion-body text-secondary small py-3">
+                  Warranties are registered automatically to the client email used during order checkout. You can verify warranty active statuses under your tracking page or contacting support.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html" class="footer-link">Catalog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Live Chat Widget -->
+  <button class="chat-trigger-btn" id="chat-trigger" onclick="toggleChatWindow()"><i class="fas fa-comments fs-4"></i></button>
+  
+  <div class="support-chat-wrapper premium-glass" id="chat-window">
+    <div class="chat-header d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center">
+        <div class="bg-success rounded-circle me-2" style="width:10px; height:10px;"></div>
+        <span class="fw-bold small text-white">Aether Live Assistant</span>
+      </div>
+      <button class="btn btn-close btn-close-white p-0" onclick="toggleChatWindow()"></button>
+    </div>
+    
+    <div class="chat-body d-flex flex-column" id="chat-body-content">
+      <div class="chat-bubble bot">Hello! Welcome to Aether concierge support. How may I assist you with catalog specifications or order tracking today?</div>
+    </div>
+    
+    <div class="chat-footer">
+      <form onsubmit="handleSendChatMessage(event)" class="input-group">
+        <input type="text" id="chat-input" class="form-control bg-transparent border-secondary text-white small" placeholder="Write query..." autocomplete="off">
+        <button class="btn btn-warning btn-sm" type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- State & Logic -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    function toggleChatWindow() {
+      document.getElementById('chat-window').classList.toggle('active');
+    }
+
+    function handleSendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const body = document.getElementById('chat-body-content');
+      
+      // User bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble user';
+      userBubble.textContent = text;
+      body.appendChild(userBubble);
+      input.value = '';
+
+      // Auto scroll
+      body.scrollTop = body.scrollHeight;
+
+      // Mock bot assistant response after delay
+      setTimeout(() => {
+        const botBubble = document.createElement('div');
+        botBubble.className = 'chat-bubble bot';
+        
+        const responseText = getAssistantResponse(text);
+        botBubble.textContent = responseText;
+        
+        body.appendChild(botBubble);
+        body.scrollTop = body.scrollHeight;
+      }, 800);
+    }
+
+    function getAssistantResponse(input) {
+      const q = input.toLowerCase();
+      if (q.includes('ship') || q.includes('delivery')) {
+        return "Priority air shipping takes 3 business days globally. Insurance is fully covered on luxury items above $500.";
+      }
+      if (q.includes('warranty') || q.includes('guarantee')) {
+        return "Our flagship smart watch and audio collection carries a 2-year full Restorations warranty.";
+      }
+      if (q.includes('return') || q.includes('refund')) {
+        return "Complimentary return shipping is provided within 30 days. Standard refund processing takes 5-7 banking days.";
+      }
+      if (q.includes('coupon') || q.includes('discount')) {
+        return "You can apply coupon PREMIUM20 in your shopping cart to save 20% on eligible luxury headphones!";
+      }
+      return "I have routed this query to a live Aether concierge desk agent. We will contact you at your registered phone line shortly.";
+    }
+  </script>
+</body>
+</html>

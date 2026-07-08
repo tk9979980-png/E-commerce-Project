@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Contact Concierge</title>
+  <meta name="description" content="Get in touch with our live concierge desk or visit our international design offices.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium active" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded active text-warning">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Contact Form & Coordinates Section -->
+  <section class="py-5 mt-5">
+    <div class="container pt-4">
+      <div class="text-center mb-5">
+        <span class="badge bg-secondary bg-opacity-25 border border-secondary text-warning mb-3 px-3 py-2 text-uppercase font-monospace tracking-widest" data-aos="fade-down">Concierge Desk</span>
+        <h1 class="display-3 fw-bold text-white mb-3" data-aos="zoom-in">Connect With Us</h1>
+        <p class="lead text-secondary mx-auto" style="max-width: 600px;" data-aos="fade-up" data-aos-delay="100">
+          Reach out for personalized architectural projects, special order customization, or logistical support.
+        </p>
+      </div>
+
+      <div class="row g-5">
+        <!-- Form -->
+        <div class="col-lg-7" data-aos="fade-right">
+          <div class="premium-card premium-glass p-5 border border-secondary-subtle">
+            <h3 class="text-white fw-bold mb-4">Inquiry Form</h3>
+            <form onsubmit="event.preventDefault(); showToast('Inquiry received. A concierge agent will respond in 24 hours.', 'success'); this.reset();">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="text-secondary small mb-1">Full Name</label>
+                  <input type="text" class="form-control bg-transparent border-secondary text-white" required placeholder="John Doe">
+                </div>
+                <div class="col-md-6">
+                  <label class="text-secondary small mb-1">Email Address</label>
+                  <input type="email" class="form-control bg-transparent border-secondary text-white" required placeholder="john@example.com">
+                </div>
+                <div class="col-12">
+                  <label class="text-secondary small mb-1">Inquiry Type</label>
+                  <select class="form-select bg-transparent border-secondary text-white">
+                    <option class="bg-dark text-white">General Customer Support</option>
+                    <option class="bg-dark text-white">Custom Device Specifications</option>
+                    <option class="bg-dark text-white">Warranty & Restoration Exchange</option>
+                    <option class="bg-dark text-white">Corporate Architecture Partnerships</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="text-secondary small mb-1">Your Message</label>
+                  <textarea rows="5" class="form-control bg-transparent border-secondary text-white" required placeholder="Explain your project details..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-premium-primary w-100 text-center">Transmit Inquiry</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Coordinates and Map -->
+        <div class="col-lg-5" data-aos="fade-left">
+          <!-- Details card -->
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle mb-4">
+            <h4 class="text-white mb-4">Global Offices</h4>
+            
+            <p class="text-secondary small mb-3">
+              <strong class="text-white"><i class="fa-solid fa-map-pin text-warning me-2"></i> Copenhagen Design Lab</strong><br>
+              Østerbrogade 120, 2100 København, Denmark<br>
+              Hours: Mon - Fri | 09:00 - 18:00 (CET)
+            </p>
+            <p class="text-secondary small mb-3">
+              <strong class="text-white"><i class="fa-solid fa-phone text-warning me-2"></i> Phone Contact</strong><br>
+              Concierge Call Center: +1 (800) 900-5000<br>
+              Support Direct: +45 88 92 01 23
+            </p>
+            <p class="text-secondary small">
+              <strong class="text-white"><i class="fa-solid fa-envelope text-warning me-2"></i> Client Email</strong><br>
+              Inquiries: concierge@aether.com<br>
+              Support Desk: care@aether.com
+            </p>
+          </div>
+
+          <!-- Maps placeholder (high aesthetic) -->
+          <div class="premium-card premium-glass p-3 border border-secondary-subtle text-center position-relative overflow-hidden" style="min-height: 250px;">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 p-4">
+              <i class="fa-solid fa-earth-americas text-warning display-4 mb-3"></i>
+              <h5 class="text-white fw-bold">Interactive Design Offices Map</h5>
+              <p class="text-secondary small mb-0">Copenhagen, Geneva, New York, and Tokyo client centers.</p>
+              <a href="services.html" class="btn btn-link text-warning text-decoration-none small fw-bold mt-2"><i class="fas fa-comments me-2"></i> Open Concierge Chat</a>
+            </div>
+            <!-- Background opacity grid -->
+            <div style="background:radial-gradient(circle, rgba(124,77,255,0.05) 0%, transparent 70%); width:100%; height:100%; position:absolute; top:0; left:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html" class="footer-link">Products Catalog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- State -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

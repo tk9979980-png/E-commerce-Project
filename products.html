@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Premium Products Catalog</title>
+  <meta name="description" content="Browse our luxury collections with advanced real-time sorting and catalog filtering.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium active" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded active text-warning">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Breadcrumb Header -->
+  <section class="pt-5 mt-5">
+    <div class="container pt-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-secondary small">Home</a></li>
+          <li class="breadcrumb-item active text-white small" aria-current="page">Catalog</li>
+        </ol>
+      </nav>
+      <h1 class="display-4 fw-bold text-white mb-4">Curated Horizon Catalog</h1>
+    </div>
+  </section>
+
+  <!-- Filter & Catalog Dashboard -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar filters -->
+        <div class="col-lg-3">
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h5 class="text-white m-0">Filters</h5>
+              <button class="btn btn-sm btn-link text-warning text-decoration-none p-0 small" onclick="resetFilters()">Clear All</button>
+            </div>
+            
+            <!-- Live text filter -->
+            <div class="mb-4">
+              <label class="text-secondary small mb-2 fw-semibold">Search Keywords</label>
+              <div class="input-group">
+                <span class="input-group-text bg-transparent border-end-0 border-secondary text-secondary"><i class="fas fa-search"></i></span>
+                <input type="text" id="catalog-search" class="form-control bg-transparent border-start-0 border-secondary text-white" placeholder="Keyword match..." oninput="applyFilters()">
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="mb-4">
+              <label class="text-secondary small mb-2 fw-semibold">Category</label>
+              <div class="d-flex flex-column gap-2" id="filter-categories">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- Brands -->
+            <div class="mb-4">
+              <label class="text-secondary small mb-2 fw-semibold">Brand</label>
+              <div class="d-flex flex-column gap-2" id="filter-brands">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- Price Slider -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between text-secondary small mb-2 fw-semibold">
+                <span>Max Price</span>
+                <span class="text-warning fw-bold" id="price-val">$2500</span>
+              </div>
+              <input type="range" class="form-range" id="price-slider" min="50" max="2500" step="50" value="2500" oninput="updatePriceLabel(this.value)">
+            </div>
+
+            <!-- Ratings -->
+            <div class="mb-2">
+              <label class="text-secondary small mb-2 fw-semibold">Minimum Rating</label>
+              <div class="d-flex flex-column gap-2">
+                <label class="d-flex align-items-center text-white small cursor-pointer">
+                  <input type="radio" name="rating-filter" value="0" checked class="me-2" onchange="applyFilters()"> All Ratings
+                </label>
+                <label class="d-flex align-items-center text-white small cursor-pointer">
+                  <input type="radio" name="rating-filter" value="4.5" class="me-2" onchange="applyFilters()"> 4.5+ ★
+                </label>
+                <label class="d-flex align-items-center text-white small cursor-pointer">
+                  <input type="radio" name="rating-filter" value="4.8" class="me-2" onchange="applyFilters()"> 4.8+ ★
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Listing -->
+        <div class="col-lg-9">
+          <!-- Sorting Header -->
+          <div class="premium-glass p-3 mb-4 rounded-3 border border-secondary-subtle d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <span class="text-secondary small" id="products-count">Showing 0 products</span>
+            
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-secondary small text-nowrap">Sort By:</span>
+              <select id="sort-select" class="form-select form-select-sm bg-transparent border-secondary text-white" style="width: 180px;" onchange="applyFilters()">
+                <option value="popular" class="bg-dark text-white">Most Popular</option>
+                <option value="newest" class="bg-dark text-white">Newest arrivals</option>
+                <option value="price-asc" class="bg-dark text-white">Price: Low to High</option>
+                <option value="price-desc" class="bg-dark text-white">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="row g-4" id="catalog-grid">
+            <!-- Dynamic products cards will render here -->
+          </div>
+
+          <!-- Loading Skeleton (hidden by default) -->
+          <div class="row g-4 d-none mt-2" id="catalog-skeleton">
+            <div class="col-md-4 col-sm-6">
+              <div class="skeleton-card skeleton-glow">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text skeleton-text-half"></div>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <div class="skeleton-card skeleton-glow">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text skeleton-text-half"></div>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <div class="skeleton-card skeleton-glow">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text skeleton-text-half"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Load More Button -->
+          <div class="text-center mt-5" id="load-more-container">
+            <button class="btn-premium-outline" id="load-more-btn" onclick="loadMore()">Load More Collection</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html?category=Audio" class="footer-link">Audio Devices</a></li>
+            <li><a href="products.html?category=Wearables" class="footer-link">Wearables</a></li>
+            <li><a href="products.html?category=Tech" class="footer-link">High Tech</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+            <li><a href="services.html" class="footer-link">Our Services</a></li>
+            <li><a href="gallery.html" class="footer-link">Curated Gallery</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-envelope text-warning me-2"></i> luxury@aether.com</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+          <a href="#" class="text-muted small me-3">Privacy Policy</a>
+          <a href="#" class="text-muted small">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <!-- State & Logic scripts -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let visibleLimit = 6;
+    let filteredList = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Generate Category and Brand checkboxes dynamically to keep list cohesive
+      initFilterControls();
+
+      // 2. Parse URL parameters for direct category/search matching
+      parseUrlParameters();
+
+      // 3. Perform initial search filter rendering
+      applyFilters();
+    });
+
+    function initFilterControls() {
+      // Categories checkboxes
+      const categories = [...new Set(products.map(p => p.category))];
+      const catContainer = document.getElementById('filter-categories');
+      categories.forEach(cat => {
+        catContainer.insertAdjacentHTML('beforeend', `
+          <label class="d-flex align-items-center text-white small cursor-pointer">
+            <input type="checkbox" value="${cat}" class="category-checkbox me-2" onchange="applyFilters()"> ${cat}
+          </label>
+        `);
+      });
+
+      // Brands checkboxes
+      const brands = [...new Set(products.map(p => p.brand))];
+      const brandContainer = document.getElementById('filter-brands');
+      brands.forEach(br => {
+        brandContainer.insertAdjacentHTML('beforeend', `
+          <label class="d-flex align-items-center text-white small cursor-pointer">
+            <input type="checkbox" value="${br}" class="brand-checkbox me-2" onchange="applyFilters()"> ${br}
+          </label>
+        `);
+      });
+    }
+
+    function parseUrlParameters() {
+      const params = new URLSearchParams(window.location.search);
+      
+      // Category parameter
+      const categoryParam = params.get('category');
+      if (categoryParam) {
+        const checkBoxes = document.querySelectorAll('.category-checkbox');
+        checkBoxes.forEach(cb => {
+          if (cb.value.toLowerCase() === categoryParam.toLowerCase()) {
+            cb.checked = true;
+          }
+        });
+      }
+
+      // Search keyword parameter
+      const searchParam = params.get('search');
+      if (searchParam) {
+        document.getElementById('catalog-search').value = searchParam;
+      }
+
+      // Wishlist filter parameter
+      const filterParam = params.get('filter');
+      if (filterParam === 'wishlist') {
+        // We will filter specifically by wishlist items inside applyFilters logic
+        window.onlyShowWishlist = true;
+      }
+    }
+
+    function updatePriceLabel(val) {
+      document.getElementById('price-val').textContent = `$${val}`;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchQuery = document.getElementById('catalog-search').value.toLowerCase().trim();
+      const maxPrice = parseFloat(document.getElementById('price-slider').value);
+      
+      // Get checked categories
+      const checkedCats = Array.from(document.querySelectorAll('.category-checkbox:checked')).map(cb => cb.value.toLowerCase());
+      // Get checked brands
+      const checkedBrands = Array.from(document.querySelectorAll('.brand-checkbox:checked')).map(cb => cb.value.toLowerCase());
+      
+      // Get rating filter
+      const ratingFilter = parseFloat(document.querySelector('input[name="rating-filter"]:checked').value);
+
+      // Perform matching
+      filteredList = products.filter(p => {
+        const matchesQuery = p.name.toLowerCase().includes(searchInput = searchQuery) ||
+                             p.brand.toLowerCase().includes(searchQuery) ||
+                             p.category.toLowerCase().includes(searchQuery);
+        
+        const price = p.discountPrice || p.originalPrice;
+        const matchesPrice = price <= maxPrice;
+        
+        const matchesCategory = checkedCats.length === 0 || checkedCats.includes(p.category.toLowerCase());
+        const matchesBrand = checkedBrands.length === 0 || checkedBrands.includes(p.brand.toLowerCase());
+        const matchesRating = p.rating >= ratingFilter;
+        
+        let matchesWishlist = true;
+        if (window.onlyShowWishlist) {
+          matchesWishlist = CartSystem.isInWishlist(p.id);
+        }
+
+        return matchesQuery && matchesPrice && matchesCategory && matchesBrand && matchesRating && matchesWishlist;
+      });
+
+      // Handle sorting
+      const sortBy = document.getElementById('sort-select').value;
+      if (sortBy === 'newest') {
+        // Sort items with special badges first
+        filteredList.sort((a, b) => {
+          const aWeight = (a.badge === 'New' || a.badge === 'Futuristic') ? 1 : 0;
+          const bWeight = (b.badge === 'New' || b.badge === 'Futuristic') ? 1 : 0;
+          return bWeight - aWeight;
+        });
+      } else if (sortBy === 'price-asc') {
+        filteredList.sort((a, b) => (a.discountPrice || a.originalPrice) - (b.discountPrice || b.originalPrice));
+      } else if (sortBy === 'price-desc') {
+        filteredList.sort((a, b) => (b.discountPrice || b.originalPrice) - (a.discountPrice || a.originalPrice));
+      } else {
+        // 'popular' based on rating & reviewCount
+        filteredList.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
+      }
+
+      // Update counters
+      document.getElementById('products-count').textContent = `Showing ${filteredList.length} of ${products.length} products`;
+      
+      // Render
+      visibleLimit = 6;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = '';
+
+      const itemsToRender = filteredList.slice(0, visibleLimit);
+
+      if (itemsToRender.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="fa-solid fa-compass-drafting text-muted display-3 mb-3"></i>
+            <h4 class="text-white">No products match your criteria.</h4>
+            <p class="text-secondary small">Try adjusting your filters or search keywords.</p>
+          </div>
+        `;
+        document.getElementById('load-more-container').style.display = 'none';
+        return;
+      }
+
+      itemsToRender.forEach(product => {
+        const discountBadge = product.badge ? `<span class="product-card-badge">${product.badge}</span>` : '';
+        const inWishlist = CartSystem.isInWishlist(product.id);
+        const heartClass = inWishlist ? 'fa-solid fa-heart active text-danger' : 'fa-regular fa-heart';
+        
+        const cardHTML = `
+          <div class="col-md-4 col-sm-6">
+            <div class="product-card">
+              <div class="product-card-img-wrapper">
+                ${discountBadge}
+                <button class="product-card-wishlist ${inWishlist ? 'active' : ''}" onclick="toggleWish(event, '${product.id}')" aria-label="Toggle Wishlist">
+                  <i class="${heartClass}"></i>
+                </button>
+                <img src="${product.image}" class="product-card-img" alt="${product.name}">
+                <div class="product-card-actions">
+                  <a href="product-details.html?id=${product.id}" class="btn btn-warning btn-sm fw-bold rounded-2 px-3"><i class="fas fa-eye me-1"></i> View</a>
+                  <button class="btn btn-primary btn-sm fw-bold rounded-2 px-3" onclick="CartSystem.addToCart('${product.id}')"><i class="fas fa-cart-plus me-1"></i> Add</button>
+                </div>
+              </div>
+              <div class="product-card-body">
+                <div class="rating-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                  <span class="text-muted extra-small ms-1">(${product.reviewCount})</span>
+                </div>
+                <h4 class="product-card-title text-white"><a href="product-details.html?id=${product.id}">${product.name}</a></h4>
+                <p class="product-card-brand">${product.brand}</p>
+                <div class="product-card-prices">
+                  <span class="product-card-price-new">$${product.discountPrice || product.originalPrice}</span>
+                  ${product.discountPrice ? `<span class="product-card-price-old">$${product.originalPrice}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', cardHTML);
+      });
+
+      // Show/Hide load more
+      if (visibleLimit >= filteredList.length) {
+        document.getElementById('load-more-container').style.display = 'none';
+      } else {
+        document.getElementById('load-more-container').style.display = 'block';
+      }
+    }
+
+    function loadMore() {
+      // Trigger skeleton load effect
+      const skeleton = document.getElementById('catalog-skeleton');
+      const loadBtn = document.getElementById('load-more-btn');
+      
+      skeleton.classList.remove('d-none');
+      loadBtn.disabled = true;
+      loadBtn.textContent = 'Loading...';
+
+      setTimeout(() => {
+        visibleLimit += 3;
+        renderCatalog();
+        skeleton.classList.add('d-none');
+        loadBtn.disabled = false;
+        loadBtn.textContent = 'Load More Collection';
+      }, 800); // 800ms mock delay
+    }
+
+    function toggleWish(e, id) {
+      e.preventDefault();
+      e.stopPropagation();
+      const added = CartSystem.toggleWishlist(id);
+      const btn = e.currentTarget;
+      const icon = btn.querySelector('i');
+      if (added) {
+        btn.classList.add('active');
+        icon.className = 'fa-solid fa-heart active text-danger';
+      } else {
+        btn.classList.remove('active');
+        icon.className = 'fa-regular fa-heart';
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('price-slider').value = 2500;
+      document.getElementById('price-val').textContent = '$2500';
+      
+      // Uncheck checkboxes
+      document.querySelectorAll('.category-checkbox').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.brand-checkbox').forEach(cb => cb.checked = false);
+      
+      // Check first radio button
+      document.querySelectorAll('input[name="rating-filter"]')[0].checked = true;
+      
+      window.onlyShowWishlist = false;
+
+      applyFilters();
+    }
+  </script>
+</body>
+</html>

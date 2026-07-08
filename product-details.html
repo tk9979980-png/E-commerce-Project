@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Product Details</title>
+  <meta name="description" content="View product specifications, detailed dimensions, and luxury styling reviews.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Details page overrides */
+    .zoom-container {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--card-border);
+      background: #11111b;
+    }
+    .zoom-img {
+      transition: transform 0.1s ease;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      max-height: 500px;
+    }
+    .thumbnail-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--border-radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      background: #11111b;
+    }
+    .thumbnail-img.active {
+      border-color: var(--primary);
+    }
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+      border: 2px solid transparent;
+      margin-right: 10px;
+      transition: var(--transition-fast);
+    }
+    .color-swatch.active {
+      border-color: white;
+      box-shadow: 0 0 10px var(--primary);
+    }
+    .size-btn {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      padding: 6px 16px;
+      border-radius: var(--border-radius-sm);
+      margin-right: 10px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      font-size: 0.9rem;
+    }
+    .size-btn.active {
+      background: var(--primary-gradient);
+      border-color: var(--primary);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium active" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded active text-warning">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Main Details Section -->
+  <section class="py-5 mt-5">
+    <div class="container pt-4">
+      <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-secondary small">Home</a></li>
+          <li class="breadcrumb-item"><a href="products.html" class="text-secondary small">Catalog</a></li>
+          <li class="breadcrumb-item active text-white small" aria-current="page" id="breadcrumb-active">Details</li>
+        </ol>
+      </nav>
+
+      <div class="row g-5" id="product-details-content">
+        <!-- Renders dynamically based on URL parameter -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Related & Recently Viewed Sections -->
+  <section class="py-5 bg-secondary-subtle bg-opacity-10 border-top border-secondary-subtle">
+    <div class="container">
+      <h3 class="text-white fw-bold mb-4">Related Luxury Goods</h3>
+      <div class="row g-4" id="related-products-grid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html?category=Audio" class="footer-link">Audio Devices</a></li>
+            <li><a href="products.html?category=Wearables" class="footer-link">Wearables</a></li>
+            <li><a href="products.html?category=Tech" class="footer-link">High Tech</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+            <li><a href="services.html" class="footer-link">Our Services</a></li>
+            <li><a href="gallery.html" class="footer-link">Curated Gallery</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-envelope text-warning me-2"></i> luxury@aether.com</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Unified JS State links -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let activeSize = '';
+    let activeColor = '';
+    let activeQty = 1;
+    let selectedProduct = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get('id') || 'luxury-headphones';
+      
+      selectedProduct = getProductById(productId);
+
+      if (!selectedProduct) {
+        document.getElementById('product-details-content').innerHTML = `
+          <div class="col-12 text-center py-5">
+            <h2 class="text-white">Product Not Found</h2>
+            <a href="products.html" class="btn-premium-primary mt-4">Return to Catalog</a>
+          </div>
+        `;
+        return;
+      }
+
+      // Add to recently viewed list
+      CartSystem.addRecentlyViewed(selectedProduct.id);
+
+      // Set page Title
+      document.title = `${selectedProduct.name} | Aether Luxury`;
+      document.getElementById('breadcrumb-active').textContent = selectedProduct.name;
+
+      // Populate options
+      activeSize = selectedProduct.sizes[0];
+      activeColor = selectedProduct.colors[0]?.name || '';
+
+      // Render Layout
+      renderProductDetails();
+      
+      // Setup Zoom
+      initImageZoom();
+
+      // Render related items
+      renderRelatedProducts();
+    });
+
+    function renderProductDetails() {
+      const p = selectedProduct;
+      const original = p.originalPrice;
+      const discount = p.discountPrice;
+      const stockBadgeColor = p.stockStatus === 'In Stock' ? 'text-success' : 'text-warning';
+      
+      // Specs HTML table
+      let specsHTML = '';
+      for (const [key, val] of Object.entries(p.specifications)) {
+        specsHTML += `
+          <tr>
+            <td class="text-secondary py-2 border-secondary-subtle" style="width: 40%; font-size: 0.9rem;">${key}</td>
+            <td class="text-white py-2 border-secondary-subtle fw-semibold" style="font-size: 0.9rem;">${val}</td>
+          </tr>
+        `;
+      }
+
+      // Features bullets
+      let featuresHTML = '';
+      p.features.forEach(f => {
+        featuresHTML += `<li class="small text-secondary mb-2"><i class="fas fa-circle-check text-warning me-2"></i>${f}</li>`;
+      });
+
+      // Sizes buttons
+      let sizeHTML = '';
+      p.sizes.forEach((s, idx) => {
+        sizeHTML += `<button class="size-btn ${idx === 0 ? 'active' : ''}" onclick="selectSize(this, '${s}')">${s}</button>`;
+      });
+
+      // Colors swatches
+      let colorHTML = '';
+      p.colors.forEach((c, idx) => {
+        colorHTML += `<span class="color-swatch ${idx === 0 ? 'active' : ''}" style="background-color: ${c.hex};" title="${c.name}" onclick="selectColor(this, '${c.name}')"></span>`;
+      });
+
+      // Reviews rendering
+      let reviewsHTML = '';
+      p.reviews.forEach(r => {
+        let stars = '';
+        for (let i = 0; i < 5; i++) {
+          stars += `<i class="fa-star ${i < r.rating ? 'fa-solid text-warning' : 'fa-regular text-muted'} extra-small"></i>`;
+        }
+        reviewsHTML += `
+          <div class="border-bottom border-secondary-subtle py-3">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-white small fw-bold">${r.user}</span>
+              <span class="text-muted extra-small">${r.date}</span>
+            </div>
+            <div class="mb-2">${stars}</div>
+            <p class="text-secondary small m-0">${r.comment}</p>
+          </div>
+        `;
+      });
+
+      const root = document.getElementById('product-details-content');
+      root.innerHTML = `
+        <!-- Column 1: Image Gallery -->
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="zoom-container mb-3" id="zoom-box">
+            <img src="${p.image}" class="zoom-img" id="main-product-img" alt="${p.name}">
+          </div>
+          <!-- Thumbnails -->
+          <div class="d-flex gap-2">
+            <img src="${p.image}" class="thumbnail-img active" onclick="swapImage(this, '${p.image}')">
+            <!-- Add a few mock detail gallery images from Unsplash -->
+            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&auto=format&fit=crop&q=80" class="thumbnail-img" onclick="swapImage(this, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&auto=format&fit=crop&q=80')">
+            <img src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=400&auto=format&fit=crop&q=80" class="thumbnail-img" onclick="swapImage(this, 'https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=800&auto=format&fit=crop&q=80')">
+          </div>
+        </div>
+
+        <!-- Column 2: Details panel -->
+        <div class="col-lg-6" data-aos="fade-left">
+          <span class="text-warning font-monospace text-uppercase small">${p.brand}</span>
+          <h2 class="text-white display-5 fw-bold mt-1 mb-3">${p.name}</h2>
+          
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="text-warning fs-5">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+              <span class="text-muted small ms-1">(${p.reviewCount} user reviews)</span>
+            </div>
+            <span class="badge bg-secondary bg-opacity-25 border border-secondary text-white">${p.category}</span>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="display-5 fw-bold text-white">$${discount || original}</span>
+            ${discount ? `<span class="text-muted text-decoration-line-through fs-4">$${original}</span>` : ''}
+          </div>
+
+          <p class="text-secondary mb-4">${p.description}</p>
+
+          <div class="mb-4">
+            <div class="text-secondary small mb-2 fw-semibold">Select Color</div>
+            ${colorHTML}
+          </div>
+
+          <div class="mb-4">
+            <div class="text-secondary small mb-2 fw-semibold">Select Size / Configuration</div>
+            ${sizeHTML}
+          </div>
+
+          <!-- Qty & Buy Actions -->
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
+            <div class="input-group" style="width: 130px;">
+              <button class="btn btn-outline-secondary border-secondary text-white" onclick="changeQty(-1)"><i class="fas fa-minus small"></i></button>
+              <input type="text" id="qty-input" class="form-control bg-transparent border-secondary text-white text-center" value="1" readonly>
+              <button class="btn btn-outline-secondary border-secondary text-white" onclick="changeQty(1)"><i class="fas fa-plus small"></i></button>
+            </div>
+            
+            <button class="btn-premium-primary" onclick="addToCartTrigger()"><i class="fas fa-cart-plus me-2"></i> Add To Cart</button>
+            <button class="btn btn-warning fw-bold px-4 py-2" onclick="buyNowTrigger()"><i class="fas fa-wallet me-2"></i> Buy Now</button>
+          </div>
+
+          <div class="mb-4 d-flex align-items-center gap-2">
+            <span class="small text-secondary">Stock Status:</span>
+            <span class="small ${stockBadgeColor} fw-semibold"><i class="fas fa-circle me-1 small"></i> ${p.stockStatus} (${p.stockCount} available)</span>
+          </div>
+
+          <!-- Spec Table and reviews toggles -->
+          <div class="mt-5">
+            <ul class="nav nav-tabs border-secondary-subtle" id="myTab" role="tablist">
+              <li class="nav-item">
+                <button class="nav-link active bg-transparent text-white border-0 py-3" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs-pane">Specifications</button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link bg-transparent text-white border-0 py-3" id="features-tab" data-bs-toggle="tab" data-bs-target="#features-pane">Key Features</button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link bg-transparent text-white border-0 py-3" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews-pane">Reviews (${p.reviews.length})</button>
+              </li>
+            </ul>
+            <div class="tab-content pt-4" id="myTabContent">
+              <!-- Specs -->
+              <div class="tab-pane fade show active" id="specs-pane">
+                <table class="table table-dark bg-transparent">
+                  <tbody>
+                    ${specsHTML}
+                  </tbody>
+                </table>
+              </div>
+              <!-- Features -->
+              <div class="tab-pane fade" id="features-pane">
+                <ul class="list-unstyled">
+                  ${featuresHTML}
+                </ul>
+              </div>
+              <!-- Reviews -->
+              <div class="tab-pane fade" id="reviews-pane">
+                <div class="row g-4">
+                  <div class="col-md-6" id="reviews-list-container">
+                    ${reviewsHTML}
+                  </div>
+                  <!-- Add review form -->
+                  <div class="col-md-6">
+                    <div class="premium-glass p-4 rounded border border-secondary-subtle">
+                      <h5 class="text-white mb-3">Write a Client Review</h5>
+                      <form onsubmit="submitReview(event)">
+                        <div class="mb-3">
+                          <label class="text-secondary small mb-1">Your Name</label>
+                          <input type="text" id="review-user" class="form-control bg-transparent border-secondary text-white" required>
+                        </div>
+                        <div class="mb-3">
+                          <label class="text-secondary small mb-1">Rating</label>
+                          <div class="stars-input">
+                            <input type="radio" id="star-5" name="review-stars" value="5" required><label for="star-5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star-4" name="review-stars" value="4"><label for="star-4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star-3" name="review-stars" value="3"><label for="star-3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star-2" name="review-stars" value="2"><label for="star-2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star-1" name="review-stars" value="1"><label for="star-1"><i class="fas fa-star"></i></label>
+                          </div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="text-secondary small mb-1">Comment</label>
+                          <textarea id="review-comment" rows="3" class="form-control bg-transparent border-secondary text-white" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-sm w-100 fw-bold">Submit Review</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function swapImage(el, url) {
+      document.querySelectorAll('.thumbnail-img').forEach(img => img.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('main-product-img').src = url;
+    }
+
+    function initImageZoom() {
+      const zoomBox = document.getElementById('zoom-box');
+      const zoomImg = document.getElementById('main-product-img');
+
+      if (!zoomBox || !zoomImg) return;
+
+      zoomBox.addEventListener('mousemove', (e) => {
+        const { left, top, width, height } = zoomBox.getBoundingClientRect();
+        const x = ((e.clientX - left) / width) * 100;
+        const y = ((e.clientY - top) / height) * 100;
+        
+        zoomImg.style.transformOrigin = `${x}% ${y}%`;
+        zoomImg.style.transform = 'scale(1.8)';
+      });
+
+      zoomBox.addEventListener('mouseleave', () => {
+        zoomImg.style.transform = 'scale(1)';
+      });
+    }
+
+    function selectSize(btn, s) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSize = s;
+    }
+
+    function selectColor(swatch, name) {
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+      activeColor = name;
+    }
+
+    function changeQty(amt) {
+      activeQty = Math.max(1, activeQty + amt);
+      document.getElementById('qty-input').value = activeQty;
+    }
+
+    function addToCartTrigger() {
+      CartSystem.addToCart(selectedProduct.id, activeQty, activeSize, activeColor);
+    }
+
+    function buyNowTrigger() {
+      const added = CartSystem.addToCart(selectedProduct.id, activeQty, activeSize, activeColor);
+      if (added) {
+        window.location.href = 'cart.html';
+      }
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      const user = document.getElementById('review-user').value.trim();
+      const rating = parseInt(document.querySelector('input[name="review-stars"]:checked').value, 10);
+      const comment = document.getElementById('review-comment').value.trim();
+      const date = new Date().toISOString().split('T')[0];
+
+      selectedProduct.reviews.unshift({ user, rating, date, comment });
+      
+      showToast('Thank you for writing a luxury client review!', 'success');
+      
+      // Re-populate details reviews tab
+      renderProductDetails();
+      
+      // Trigger review tab to open
+      const reviewTabBtn = document.getElementById('reviews-tab');
+      const trigger = new bootstrap.Tab(reviewTabBtn);
+      trigger.show();
+    }
+
+    function renderRelatedProducts() {
+      const relatedGrid = document.getElementById('related-products-grid');
+      if (!relatedGrid) return;
+      relatedGrid.innerHTML = '';
+
+      // Get products in same category except current one
+      const related = products.filter(item => item.category === selectedProduct.category && item.id !== selectedProduct.id).slice(0, 4);
+
+      related.forEach(product => {
+        const inWishlist = CartSystem.isInWishlist(product.id);
+        const heartClass = inWishlist ? 'fa-solid fa-heart active text-danger' : 'fa-regular fa-heart';
+        
+        const cardHTML = `
+          <div class="col-lg-3 col-md-6 col-sm-6">
+            <div class="product-card">
+              <div class="product-card-img-wrapper">
+                <button class="product-card-wishlist ${inWishlist ? 'active' : ''}" onclick="toggleWish(event, '${product.id}')" aria-label="Toggle Wishlist">
+                  <i class="${heartClass}"></i>
+                </button>
+                <img src="${product.image}" class="product-card-img" alt="${product.name}">
+                <div class="product-card-actions">
+                  <a href="product-details.html?id=${product.id}" class="btn btn-warning btn-sm fw-bold rounded-2 px-3"><i class="fas fa-eye me-1"></i> View</a>
+                </div>
+              </div>
+              <div class="product-card-body">
+                <h4 class="product-card-title text-white"><a href="product-details.html?id=${product.id}">${product.name}</a></h4>
+                <p class="product-card-brand">${product.brand}</p>
+                <div class="product-card-prices">
+                  <span class="product-card-price-new">$${product.discountPrice || product.originalPrice}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        relatedGrid.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    function toggleWish(e, id) {
+      e.preventDefault();
+      e.stopPropagation();
+      const added = CartSystem.toggleWishlist(id);
+      const btn = e.currentTarget;
+      const icon = btn.querySelector('i');
+      if (added) {
+        btn.classList.add('active');
+        icon.className = 'fa-solid fa-heart active text-danger';
+      } else {
+        btn.classList.remove('active');
+        icon.className = 'fa-regular fa-heart';
+      }
+    }
+  </script>
+</body>
+</html>

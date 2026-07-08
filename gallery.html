@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Design Gallery</title>
+  <meta name="description" content="View product layout configurations and lifestyle design aesthetics.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium active" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded active text-warning">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Header -->
+  <section class="pt-5 mt-5">
+    <div class="container pt-4 text-center">
+      <span class="badge bg-secondary bg-opacity-25 border border-secondary text-warning mb-3 px-3 py-2 text-uppercase font-monospace tracking-widest" data-aos="fade-down">Style Horizon</span>
+      <h1 class="display-3 fw-bold text-white mb-3" data-aos="zoom-in">Curated Aesthetics</h1>
+      <p class="lead text-secondary mx-auto mb-5" style="max-width: 650px;" data-aos="fade-up" data-aos-delay="200">
+        Review design settings, close-up details of hardware, and premium product integrations.
+      </p>
+
+      <!-- Category Filter Tabs -->
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-5" data-aos="fade-up" data-aos-delay="300">
+        <button class="btn-premium-outline active btn-sm" id="gal-all" onclick="filterGallery('All')">All Items</button>
+        <button class="btn-premium-outline btn-sm" id="gal-wearables" onclick="filterGallery('Wearables')">Wearables</button>
+        <button class="btn-premium-outline btn-sm" id="gal-tech" onclick="filterGallery('Tech')">High Tech</button>
+        <button class="btn-premium-outline btn-sm" id="gal-lifestyle" onclick="filterGallery('Lifestyle')">Lifestyle</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Masonry Grid -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="masonry-grid" id="masonry-gallery-container">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Popup overlay -->
+  <div class="custom-lightbox" id="lightbox-overlay">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-content-wrapper">
+      <img src="" id="lightbox-img" class="lightbox-img" alt="Lightbox Preview">
+      
+      <!-- Nav arrows -->
+      <button class="btn text-white fs-3 position-absolute start-0 top-50 translate-middle-y ms-3" onclick="navigateLightbox(-1)" style="background:rgba(0,0,0,0.5); border-radius:50%; width:45px; height:45px;"><i class="fas fa-chevron-left"></i></button>
+      <button class="btn text-white fs-3 position-absolute end-0 top-50 translate-middle-y me-3" onclick="navigateLightbox(1)" style="background:rgba(0,0,0,0.5); border-radius:50%; width:45px; height:45px;"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html" class="footer-link">Products Catalog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- State -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Gallery entries
+    const galleryItems = [
+      { id: 1, category: 'Wearables', title: 'Horizon Dial close-up', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80', description: 'Sapphire crystal face reflecting architectural gradients.' },
+      { id: 2, category: 'Tech', title: 'Apex Drone flying range', image: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&auto=format&fit=crop&q=80', description: 'Sleek geometric rotors in action above morning mist.' },
+      { id: 3, category: 'Wearables', title: 'HUD Smart Frame styling', image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&auto=format&fit=crop&q=80', description: 'Vision HUD HUD lenses capturing glass reflections.' },
+      { id: 4, category: 'Lifestyle', title: 'Horween Wallet texture', image: 'https://images.unsplash.com/photo-1627124765138-04e4c9657f20?w=800&auto=format&fit=crop&q=80', description: 'Precision double-stitching detail on saddle tan leather.' },
+      { id: 5, category: 'Tech', title: 'Mechanical Linear Swatches', image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80', description: 'South facing RGB lighting keys glowing in obsidian chassis.' },
+      { id: 6, category: 'Lifestyle', title: 'Venture Pack buckles', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80', description: 'Cordura fiber and German magnetic Fidlock clasp close-up.' },
+      { id: 7, category: 'Tech', title: 'CineFrame retro dial checks', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&auto=format&fit=crop&q=80', description: 'Retro silver mechanical dials clicking ISO values.' }
+    ];
+
+    let activeCategory = 'All';
+    let filteredGalleryList = [];
+    let currentLightboxIdx = 0;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      filterGallery('All');
+    });
+
+    function filterGallery(category) {
+      activeCategory = category;
+      
+      // Update tab active classes
+      document.getElementById('gal-all').classList.remove('active');
+      document.getElementById('gal-wearables').classList.remove('active');
+      document.getElementById('gal-tech').classList.remove('active');
+      document.getElementById('gal-lifestyle').classList.remove('active');
+
+      if (category === 'All') document.getElementById('gal-all').classList.add('active');
+      else if (category === 'Wearables') document.getElementById('gal-wearables').classList.add('active');
+      else if (category === 'Tech') document.getElementById('gal-tech').classList.add('active');
+      else if (category === 'Lifestyle') document.getElementById('gal-lifestyle').classList.add('active');
+
+      filteredGalleryList = galleryItems.filter(item => category === 'All' || item.category === category);
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const container = document.getElementById('masonry-gallery-container');
+      container.innerHTML = '';
+
+      filteredGalleryList.forEach((item, idx) => {
+        const itemHTML = `
+          <div class="masonry-item" data-aos="fade-up" onclick="openLightbox(${idx})">
+            <img src="${item.image}" alt="${item.title}">
+            <div class="masonry-overlay text-white">
+              <h5 class="fw-bold mb-1">${item.title}</h5>
+              <span class="badge bg-warning text-dark extra-small mb-2">${item.category}</span>
+              <p class="extra-small text-secondary mb-0">${item.description}</p>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', itemHTML);
+      });
+    }
+
+    function openLightbox(idx) {
+      currentLightboxIdx = idx;
+      const item = filteredGalleryList[idx];
+      
+      document.getElementById('lightbox-img').src = item.image;
+      document.getElementById('lightbox-overlay').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-overlay').classList.remove('active');
+    }
+
+    function navigateLightbox(direction) {
+      currentLightboxIdx += direction;
+      
+      if (currentLightboxIdx >= filteredGalleryList.length) currentLightboxIdx = 0;
+      if (currentLightboxIdx < 0) currentLightboxIdx = filteredGalleryList.length - 1;
+      
+      const item = filteredGalleryList[currentLightboxIdx];
+      document.getElementById('lightbox-img').src = item.image;
+    }
+  </script>
+</body>
+</html>

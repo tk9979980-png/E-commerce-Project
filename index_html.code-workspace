@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../Downloads/index_html"
+		},
+		{
+			"path": "../../Downloads/task_html"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "task_html"
+	}
+}

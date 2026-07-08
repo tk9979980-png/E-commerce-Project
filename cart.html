@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Shopping Cart</title>
+  <meta name="description" content="Review your luxury selections, apply promo codes, and proceed to secure checkout.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn active"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Shopping Cart Dashboard -->
+  <section class="py-5 mt-5">
+    <div class="container pt-4">
+      <h1 class="display-4 fw-bold text-white mb-5">Shopping Cart</h1>
+
+      <!-- Layout toggles based on whether cart has elements -->
+      <div class="row g-5" id="cart-container-row">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html?category=Audio" class="footer-link">Audio Devices</a></li>
+            <li><a href="products.html?category=Wearables" class="footer-link">Wearables</a></li>
+            <li><a href="products.html?category=Tech" class="footer-link">High Tech</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+            <li><a href="services.html" class="footer-link">Our Services</a></li>
+            <li><a href="gallery.html" class="footer-link">Curated Gallery</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-envelope text-warning me-2"></i> luxury@aether.com</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- State logic -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+      window.addEventListener('cartUpdated', renderCart);
+    });
+
+    function renderCart() {
+      const cart = CartSystem.getCart();
+      const calcs = CartSystem.getCalculations();
+      const container = document.getElementById('cart-container-row');
+
+      if (cart.length === 0) {
+        // Empty state
+        container.innerHTML = `
+          <div class="col-12 text-center py-5" data-aos="zoom-in">
+            <div class="premium-glass p-5 rounded border border-secondary-subtle mx-auto" style="max-width: 600px;">
+              <i class="fa-solid fa-shopping-bag text-muted display-1 mb-4"></i>
+              <h2 class="text-white mb-3">Your Shopping Cart is Empty</h2>
+              <p class="text-secondary small mb-4">We curate pieces that tell a story. Find yours today in our catalog.</p>
+              <a href="products.html" class="btn-premium-primary">Shop Collection</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Populate list items
+      let itemsListHTML = '';
+      cart.forEach(item => {
+        const itemTotal = (item.price * item.quantity).toFixed(2);
+        
+        itemsListHTML += `
+          <div class="d-flex flex-wrap align-items-center justify-content-between p-3 mb-3 border border-secondary-subtle rounded-3 hover-bg-glass premium-glass" data-aos="fade-up">
+            <div class="d-flex align-items-center col-lg-5 col-12 mb-3 mb-lg-0">
+              <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover;" class="rounded border border-secondary-subtle me-3">
+              <div>
+                <h5 class="text-white small m-0"><a href="product-details.html?id=${item.id}">${item.name}</a></h5>
+                <span class="text-muted extra-small d-block mb-1">${item.brand}</span>
+                <div class="d-flex gap-2">
+                  <span class="badge bg-secondary bg-opacity-25 border border-secondary extra-small text-white">Size: ${item.size}</span>
+                  <span class="badge bg-secondary bg-opacity-25 border border-secondary extra-small text-white d-flex align-items-center">
+                    <span style="background-color:${item.color.hex}; width:8px; height:8px; border-radius:50%;" class="me-1"></span>
+                    ${item.color.name}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="col-lg-2 col-4 text-center">
+              <span class="text-secondary small">Price</span>
+              <div class="text-white fw-bold small">$${item.price.toFixed(2)}</div>
+            </div>
+
+            <!-- Qty spinner -->
+            <div class="col-lg-2 col-4 d-flex justify-content-center">
+              <div class="input-group" style="width: 100px;">
+                <button class="btn btn-outline-secondary btn-sm border-secondary text-white" onclick="CartSystem.updateQuantity('${item.id}', '${item.size}', '${item.color.name}', ${item.quantity - 1})">-</button>
+                <input type="text" class="form-control form-control-sm bg-transparent border-secondary text-white text-center" value="${item.quantity}" readonly>
+                <button class="btn btn-outline-secondary btn-sm border-secondary text-white" onclick="CartSystem.updateQuantity('${item.id}', '${item.size}', '${item.color.name}', ${item.quantity + 1})">+</button>
+              </div>
+            </div>
+
+            <!-- Total price & Remove -->
+            <div class="col-lg-3 col-4 d-flex justify-content-between align-items-center ps-lg-4">
+              <div>
+                <span class="text-secondary small d-none d-lg-block text-end">Subtotal</span>
+                <div class="text-warning fw-bold text-end">$${itemTotal}</div>
+              </div>
+              <button class="btn btn-link text-danger p-0 ms-3" onclick="CartSystem.removeFromCart('${item.id}', '${item.size}', '${item.color.name}')"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          </div>
+        `;
+      });
+
+      // Coupon application template
+      const couponBadge = calcs.couponCode ? `
+        <div class="alert alert-success border-0 bg-success bg-opacity-25 text-white d-flex justify-content-between align-items-center mb-4 py-2">
+          <span class="small"><i class="fas fa-ticket-alt me-1"></i> Coupon Code: <strong>${calcs.couponCode}</strong> (-20%)</span>
+          <button class="btn-close btn-close-white small p-0" onclick="CartSystem.removeCoupon()"></button>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <!-- Items Column -->
+        <div class="col-lg-8">
+          ${itemsListHTML}
+          
+          <div class="d-flex justify-content-between mt-4">
+            <a href="products.html" class="btn-premium-outline btn-sm"><i class="fas fa-chevron-left me-2"></i> Keep Shopping</a>
+            <button class="btn btn-link text-muted text-decoration-none small p-0" onclick="CartSystem.clearCart()"><i class="fas fa-trash-can me-2"></i> Clear Shopping Cart</button>
+          </div>
+        </div>
+
+        <!-- Calculations Column -->
+        <div class="col-lg-4" data-aos="fade-left">
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle">
+            <h4 class="text-white fw-bold mb-4">Summary</h4>
+
+            ${couponBadge}
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary small">Cart Subtotal</span>
+              <span class="text-white small fw-bold">$${calcs.subtotal.toFixed(2)}</span>
+            </div>
+
+            ${calcs.discount > 0 ? `
+            <div class="d-flex justify-content-between mb-2 text-success">
+              <span class="small">Coupon Discount</span>
+              <span class="small fw-bold">-$${calcs.discount.toFixed(2)}</span>
+            </div>` : ''}
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary small">Delivery Express</span>
+              <span class="text-white small fw-bold">${calcs.shipping === 0 ? '<span class="text-success">FREE</span>' : `$${calcs.shipping.toFixed(2)}`}</span>
+            </div>
+
+            <div class="d-flex justify-content-between mb-4">
+              <span class="text-secondary small">Estimated Tax (8%)</span>
+              <span class="text-white small fw-bold">$${calcs.tax.toFixed(2)}</span>
+            </div>
+
+            <hr class="border-secondary-subtle my-3">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <span class="text-white fw-bold">Grand Total</span>
+              <span class="text-warning fs-3 fw-bold">$${calcs.total.toFixed(2)}</span>
+            </div>
+
+            <!-- Coupon Code Entry -->
+            <form onsubmit="applyCouponCode(event)" class="input-group mb-4">
+              <input type="text" id="coupon-field" class="form-control bg-transparent border-secondary text-white text-uppercase" placeholder="Coupon (e.g. PREMIUM20)" ${calcs.couponCode ? 'disabled' : ''}>
+              <button class="btn btn-outline-warning border-warning" type="submit" ${calcs.couponCode ? 'disabled' : ''}>Apply</button>
+            </form>
+
+            <a href="checkout.html" class="btn-premium-primary w-100 text-center d-block">Secure Checkout</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyCouponCode(e) {
+      e.preventDefault();
+      const code = document.getElementById('coupon-field').value.trim();
+      CartSystem.applyCoupon(code);
+    }
+  </script>
+</body>
+</html>

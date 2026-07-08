@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Luxury | Ultra-Modern E-Commerce Experience</title>
+  <meta name="description" content="Explore Aether's exclusive collection of premium audio, next-gen wearables, dynamic smart tech, and luxury lifestyle accessories.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- --- 1. PAGE LOADER --- -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- --- 2. CUSTOM CURSOR --- -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- --- 3. STICKY NAVIGATION BAR --- -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+
+      <!-- Hamburger toggle -->
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Desktop Links & Search -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium active" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Live Search Bar -->
+        <div class="position-relative me-3 d-none d-xl-block" style="width: 240px;">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0 border-secondary-subtle text-muted" style="border-radius: 20px 0 0 20px;">
+              <i class="fas fa-search small"></i>
+            </span>
+            <input type="text" id="navbar-search-input" class="form-control bg-transparent border-start-0 border-secondary-subtle text-white small" placeholder="Search products..." style="border-radius: 0 20px 20px 0; font-size: 0.85rem;" autocomplete="off">
+          </div>
+          <!-- Auto-suggestions Dropdown -->
+          <div id="search-suggestions" class="position-absolute top-100 start-0 w-100 mt-2 premium-glass p-2 border border-secondary-subtle rounded-3" style="display: none; max-height: 280px; overflow-y: auto; z-index: 1000;"></div>
+        </div>
+
+        <!-- Icons Panel -->
+        <div class="d-flex align-items-center gap-2">
+          <!-- Dark Mode Toggle -->
+          <button class="nav-icon-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+            <i class="fas fa-sun"></i>
+          </button>
+          
+          <!-- Wishlist Badge -->
+          <a href="products.html?filter=wishlist" class="nav-icon-btn" title="View Wishlist">
+            <i class="far fa-heart"></i>
+            <span class="badge-counter wishlist-badge" style="display:none;">0</span>
+          </a>
+
+          <!-- Cart Badge -->
+          <a href="cart.html" class="nav-icon-btn" title="View Cart">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="badge-counter cart-badge" style="display:none;">0</span>
+          </a>
+
+          <!-- Profile / History -->
+          <a href="orders.html" class="nav-icon-btn" title="Order Tracking & Accounts">
+            <i class="far fa-user"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- --- 4. MOBILE HAMBURGER SIDEBAR --- -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html">
+          <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+          <span class="brand-font fw-bold fs-3 text-white">AETHER</span>
+        </a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <!-- Mobile Links -->
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded active text-warning">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <!-- Mobile Search -->
+      <div class="input-group mb-4">
+        <span class="input-group-text bg-transparent border-end-0 border-secondary text-white"><i class="fas fa-search"></i></span>
+        <input type="text" class="form-control bg-transparent border-start-0 border-secondary text-white" placeholder="Search..." onkeypress="if(event.key==='Enter') window.location.href='products.html?search='+encodeURIComponent(this.value)">
+      </div>
+      <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+    </div>
+  </div>
+
+  <!-- --- 5. HERO SECTION WITH 3D CANVAS --- -->
+  <section class="hero-wrapper">
+    <div id="three-bg-canvas-container" class="three-canvas-container"></div>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+    <div class="container hero-content-wrapper">
+      <div class="row align-items-center min-vh-75">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="badge bg-secondary bg-opacity-25 border border-secondary text-warning mb-3 px-3 py-2 text-uppercase font-monospace tracking-widest" data-aos="fade-down" data-aos-delay="200">The Horizon Collection 2026</span>
+          <h1 class="display-3 fw-extrabold text-white mb-4 glow-text" data-aos="fade-right" data-aos-delay="400">
+            Elevate Your <br><span class="gradient-text">Aesthetic Lifestyle</span>
+          </h1>
+          <p class="lead text-secondary mb-5 pe-lg-5" data-aos="fade-right" data-aos-delay="600">
+            A fusion of mechanical precision, luxury styling, and smart capability. Handcrafted to redefine your space, acoustic boundaries, and personal style.
+          </p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3" data-aos="fade-up" data-aos-delay="800">
+            <a href="products.html" class="btn-premium-primary"><i class="fas fa-shopping-bag me-2"></i> Shop Collection</a>
+            <a href="gallery.html" class="btn-premium-outline"><i class="fas fa-images me-2"></i> Explore Gallery</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 6. PROMOTIONAL BANNERS --- -->
+  <section class="py-5 bg-secondary-subtle bg-opacity-10">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Banner 1 -->
+        <div class="col-md-6" data-aos="fade-right">
+          <div class="premium-card premium-glass p-5 d-flex flex-column justify-content-between h-100 position-relative overflow-hidden" style="min-height: 280px;">
+            <div class="position-absolute end-0 bottom-0 opacity-25 translate-middle-x" style="font-size: 8rem; pointer-events:none;"><i class="fas fa-headphones text-primary"></i></div>
+            <div>
+              <span class="text-warning font-monospace text-uppercase small">Acoustic Peak</span>
+              <h3 class="text-white mt-2 mb-3">Aether Sound ANC</h3>
+              <p class="text-secondary small max-w-75">Claim 20% off our flagship active noise cancellation studio headset using coupon <strong class="text-white">PREMIUM20</strong></p>
+            </div>
+            <a href="product-details.html?id=luxury-headphones" class="btn-premium-outline btn-sm align-self-start mt-4">Redeem Offer</a>
+          </div>
+        </div>
+        <!-- Banner 2 -->
+        <div class="col-md-6" data-aos="fade-left">
+          <div class="premium-card premium-glass p-5 d-flex flex-column justify-content-between h-100 position-relative overflow-hidden" style="min-height: 280px;">
+            <div class="position-absolute end-0 bottom-0 opacity-25 translate-middle-x" style="font-size: 8rem; pointer-events:none;"><i class="fas fa-compass text-warning"></i></div>
+            <div>
+              <span class="text-warning font-monospace text-uppercase small">Horology Horizon</span>
+              <h3 class="text-white mt-2 mb-3">Titanium Smart Chrono</h3>
+              <p class="text-secondary small max-w-75">The luxury Swiss automatic movement matched with micro-OLED fitness metrics tracker.</p>
+            </div>
+            <a href="product-details.html?id=luxury-watch" class="btn-premium-outline btn-sm align-self-start mt-4">Discover Edition</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 7. FEATURED CATEGORIES --- -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 text-white fw-bold" data-aos="fade-up">Featured Categories</h2>
+        <p class="text-muted" data-aos="fade-up" data-aos-delay="200">Curated luxury categories crafted for modern design enthusiasts</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <!-- Category items -->
+        <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="100">
+          <a href="products.html?category=Audio" class="premium-card premium-glass d-flex flex-column align-items-center p-4 text-center h-100 text-decoration-none border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-3 mb-3 text-warning"><i class="fas fa-headphones fs-3"></i></div>
+            <h5 class="text-white small m-0">Audio</h5>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="200">
+          <a href="products.html?category=Wearables" class="premium-card premium-glass d-flex flex-column align-items-center p-4 text-center h-100 text-decoration-none border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-3 mb-3 text-warning"><i class="fas fa-clock fs-3"></i></div>
+            <h5 class="text-white small m-0">Wearables</h5>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="300">
+          <a href="products.html?category=Tech" class="premium-card premium-glass d-flex flex-column align-items-center p-4 text-center h-100 text-decoration-none border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-3 mb-3 text-warning"><i class="fas fa-laptop fs-3"></i></div>
+            <h5 class="text-white small m-0">Tech</h5>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="400">
+          <a href="products.html?category=Furniture" class="premium-card premium-glass d-flex flex-column align-items-center p-4 text-center h-100 text-decoration-none border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-3 mb-3 text-warning"><i class="fas fa-couch fs-3"></i></div>
+            <h5 class="text-white small m-0">Furniture</h5>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="500">
+          <a href="products.html?category=Lifestyle" class="premium-card premium-glass d-flex flex-column align-items-center p-4 text-center h-100 text-decoration-none border-secondary-subtle">
+            <div class="bg-primary bg-opacity-25 rounded-circle p-3 mb-3 text-warning"><i class="fas fa-wallet fs-3"></i></div>
+            <h5 class="text-white small m-0">Lifestyle</h5>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 8. FEATURED PRODUCTS DYNAMIC RENDERING --- -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-5">
+        <div class="text-center text-md-start">
+          <h2 class="display-5 text-white fw-bold" data-aos="fade-right">Curated Masterpieces</h2>
+          <p class="text-muted mb-0" data-aos="fade-right" data-aos-delay="100">Explore the best sellers, new arrivals, and trending luxury goods</p>
+        </div>
+        <!-- Tab toggles -->
+        <div class="d-flex gap-2 mt-4 mt-md-0" data-aos="fade-left">
+          <button class="btn-premium-outline active btn-sm" id="tab-featured" onclick="filterCatalog('featured')">Featured</button>
+          <button class="btn-premium-outline btn-sm" id="tab-new" onclick="filterCatalog('new')">New Arrivals</button>
+          <button class="btn-premium-outline btn-sm" id="tab-sale" onclick="filterCatalog('sale')">Best Sellers</button>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="row g-4" id="home-product-grid">
+        <!-- Dynamic elements loaded via products-data.js on load -->
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 9. FLASH SALE SECTION --- -->
+  <section class="py-5">
+    <div class="container">
+      <div class="flash-sale-wrapper premium-glass p-5 position-relative overflow-hidden border border-secondary-subtle">
+        <div class="floating-shapes">
+          <div class="shape shape-2" style="bottom: auto; top: -50px; left: -50px; opacity:0.1; width:200px; height:200px;"></div>
+        </div>
+        <div class="row align-items-center">
+          <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0" data-aos="fade-right">
+            <span class="badge bg-warning text-dark mb-3 px-3 py-2 text-uppercase font-monospace tracking-widest">Flash Sale</span>
+            <h2 class="display-5 text-white fw-bold mb-4">Apex 8K Cinematic Drone</h2>
+            <p class="text-secondary mb-4 pe-lg-5">Equipped with Hasselblad 1-inch sensor, 45 mins flight time, omnidirectional radar sensing. Don't miss this limited window.</p>
+            <div class="d-flex justify-content-center justify-content-lg-start gap-3 align-items-center mb-4">
+              <span class="fs-1 fw-bold text-white">$1,399.99</span>
+              <span class="text-muted text-decoration-line-through">$1,599.99</span>
+            </div>
+            <!-- Timer -->
+            <div class="d-flex justify-content-center justify-content-lg-start gap-2 mb-4">
+              <div class="countdown-box" id="timer-hours">24 <span>Hrs</span></div>
+              <div class="countdown-box" id="timer-mins">00 <span>Min</span></div>
+              <div class="countdown-box" id="timer-secs">00 <span>Sec</span></div>
+            </div>
+            <a href="product-details.html?id=premium-drone" class="btn-premium-primary">Secure Discount Now</a>
+          </div>
+          <div class="col-lg-6 text-center" data-aos="fade-left">
+            <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&auto=format&fit=crop&q=80" alt="Cinematic Drone" class="img-fluid rounded-4 shadow-lg border border-secondary-subtle" style="max-height: 400px; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 10. STATISTICS COUNTER --- -->
+  <section class="py-5 bg-secondary-subtle bg-opacity-10 border-top border-bottom border-secondary-subtle">
+    <div class="container text-center">
+      <div class="row g-4">
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+          <div class="counter-value display-4 text-warning fw-bold mb-2" data-target="15000">0</div>
+          <div class="text-muted text-uppercase font-monospace small">Happy Clients</div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+          <div class="counter-value display-4 text-warning fw-bold mb-2" data-target="950">0</div>
+          <div class="text-muted text-uppercase font-monospace small">Five Star Ratings</div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+          <div class="counter-value display-4 text-warning fw-bold mb-2" data-target="14">0</div>
+          <div class="text-muted text-uppercase font-monospace small">Luxury Brands</div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+          <div class="counter-value display-4 text-warning fw-bold mb-2" data-target="180">0</div>
+          <div class="text-muted text-uppercase font-monospace small">Stores Worldwide</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 11. FAQ ACCORDION --- -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 text-white fw-bold" data-aos="fade-up">Frequently Asked Questions</h2>
+        <p class="text-muted" data-aos="fade-up" data-aos-delay="200">Quick answers to typical customer queries</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8" data-aos="fade-up">
+          <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary-subtle">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1">
+                  How does Aether ship luxury goods?
+                </button>
+              </h2>
+              <div id="faq-1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small py-3">
+                  All orders are placed in shock-absorbing cases, padded in silk layers, and shipped via express priority air couriers. Free insurance is standard on items above $500.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary-subtle">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2">
+                  What is the return policy?
+                </button>
+              </h2>
+              <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small py-3">
+                  We offer a complimentary 30-day return policy. Items must be in original packaging with intact security seals. Pre-printed labels are included in every shipping carton.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary-subtle">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3">
+                  How do I track my active delivery?
+                </button>
+              </h2>
+              <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small py-3">
+                  You can view real-time tracking from your <a href="orders.html" class="text-warning">Orders History</a> dashboard. Progress bars trace updates from verification down to out-for-delivery.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 12. TESTIMONIALS CAROUSEL --- -->
+  <section class="elite-reviews-section">
+    <div class="container text-center">
+
+      <!-- Section header -->
+      <div class="text-center mb-5">
+        <span class="elite-reviews-badge mb-3">⭐ Customer Stories</span>
+        <h2 class="elite-reviews-heading" data-aos="fade-up">Elite Reviews</h2>
+        <p class="elite-reviews-subtext" data-aos="fade-up" data-aos-delay="200">
+          Read verified reviews from our international client list
+        </p>
+      </div>
+
+      <!-- Carousel -->
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up">
+        <div class="carousel-inner">
+
+          <!-- Review 1 -->
+          <div class="carousel-item active">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="elite-review-card">
+                  <!-- Stars -->
+                  <div class="elite-review-stars mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  </div>
+                  <!-- Quote mark -->
+                  <div class="elite-quote-mark">&ldquo;&rdquo;</div>
+                  <p class="elite-review-quote">
+                    The Chronos Horizon is a masterclass in hybrid engineering. It fits perfectly under suit cuffs and still provides complete daily notifications.
+                  </p>
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" alt="Sophia L." class="elite-review-avatar mb-3">
+                  <h5 class="elite-review-name">Sophia L.</h5>
+                  <small class="elite-review-location">📍 Geneva, Switzerland</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="elite-review-card">
+                  <!-- Stars -->
+                  <div class="elite-review-stars mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  </div>
+                  <div class="elite-quote-mark">&ldquo;&rdquo;</div>
+                  <p class="elite-review-quote">
+                    Aether Sound Headphones have transformed my travel routine. The spatial imaging feels like sitting in an orchestral recording hall.
+                  </p>
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" alt="Alexander V." class="elite-review-avatar mb-3">
+                  <h5 class="elite-review-name">Alexander V.</h5>
+                  <small class="elite-review-location">📍 London, UK</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- 13. INSTAGRAM PRODUCT SHOWCASE --- -->
+  <section class="py-5" style="background: var(--bg-primary);">
+    <div class="container text-center">
+      <h2 class="display-6 fw-bold mb-3" style="color:#ffffff;" data-aos="fade-up">Style Showcase</h2>
+      <p class="mb-5" style="color:#a0aec0;" data-aos="fade-up" data-aos-delay="200">
+        Share your custom styling on socials using <strong style="color:#ffc107; font-weight:700;">#AetherHorizon</strong>
+      </p>
+      <div class="row g-3">
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+          <div class="position-relative overflow-hidden rounded-3 ratio ratio-1x1 border border-secondary-subtle">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&auto=format&fit=crop&q=80" alt="Styling Item 1" class="img-fluid object-fit-cover w-100 h-100">
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+          <div class="position-relative overflow-hidden rounded-3 ratio ratio-1x1 border border-secondary-subtle">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop&q=80" alt="Styling Item 2" class="img-fluid object-fit-cover w-100 h-100">
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+          <div class="position-relative overflow-hidden rounded-3 ratio ratio-1x1 border border-secondary-subtle">
+            <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=500&auto=format&fit=crop&q=80" alt="Styling Item 3" class="img-fluid object-fit-cover w-100 h-100">
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+          <div class="position-relative overflow-hidden rounded-3 ratio ratio-1x1 border border-secondary-subtle">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=80" alt="Styling Item 4" class="img-fluid object-fit-cover w-100 h-100">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 14. NEWSLETTER & BRAND PARTNERS --- -->
+  <section class="newsletter-registry-section">
+    <div class="container text-center">
+
+      <!-- Glow orb decoration -->
+      <div class="registry-glow-orb"></div>
+
+      <div class="row align-items-center justify-content-center position-relative" style="z-index:2;">
+        <div class="col-md-9 col-lg-7" data-aos="fade-up">
+
+          <!-- Icon -->
+          <div class="registry-icon-wrap mb-4">
+            <i class="fa-regular fa-paper-plane"></i>
+          </div>
+
+          <!-- Heading -->
+          <h2 class="registry-heading mb-3">Join the Registry</h2>
+
+          <!-- Sub text -->
+          <p class="registry-subtext mb-5">
+            Subscribe to receive <strong>invitation-only previews</strong> of future product drops,<br class="d-none d-md-block"> exclusive events, and early access deals.
+          </p>
+
+          <!-- Email form -->
+          <form class="registry-form" onsubmit="event.preventDefault(); showToast('Thank you for joining the Aether Registry!', 'success'); this.reset();">
+            <input type="email" class="registry-input" placeholder="Enter your email address" required>
+            <button class="registry-btn" type="submit">
+              <i class="fa-solid fa-arrow-right me-2"></i>Register
+            </button>
+          </form>
+
+          <p class="registry-note mt-3">🔒 No spam. Unsubscribe anytime. Your privacy is protected.</p>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="registry-divider my-5"></div>
+
+      <!-- Brand Partners -->
+      <p class="registry-partners-label mb-4" data-aos="fade-up">Trusted by the world's most iconic brands</p>
+      <div class="row g-4 justify-content-center align-items-center" data-aos="fade-up">
+        <div class="col-6 col-md-2 registry-brand"><i class="fab fa-apple fs-1"></i></div>
+        <div class="col-6 col-md-2 registry-brand"><span class="registry-brand-text">HASSELBLAD</span></div>
+        <div class="col-6 col-md-2 registry-brand"><span class="registry-brand-text fs-2">BMW</span></div>
+        <div class="col-6 col-md-2 registry-brand"><span class="registry-brand-text">BOSE</span></div>
+        <div class="col-6 col-md-2 registry-brand"><span class="registry-brand-text" style="font-size:0.9rem;">SENNHEISER</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- 15. BEAUTIFUL PREMIUM FOOTER --- -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small mb-4">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+          <div class="d-flex">
+            <a href="#" class="social-icon-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon-btn"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html?category=Audio" class="footer-link">Audio Devices</a></li>
+            <li><a href="products.html?category=Wearables" class="footer-link">Wearables</a></li>
+            <li><a href="products.html?category=Tech" class="footer-link">High Tech</a></li>
+            <li><a href="products.html?category=Furniture" class="footer-link">Luxury Decor</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+            <li><a href="services.html" class="footer-link">Our Services</a></li>
+            <li><a href="gallery.html" class="footer-link">Curated Gallery</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Client Care</h5>
+          <p class="text-muted small">Need immediate concierge support? Get in touch with our live desk.</p>
+          <p class="text-white small fw-bold mt-2"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-envelope text-warning me-2"></i> luxury@aether.com</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">
+          &copy; 2026 Aether Luxury. All rights reserved. Created in partnership with premium craft makers.
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+          <a href="#" class="text-muted small me-3">Privacy Policy</a>
+          <a href="#" class="text-muted small me-3">Terms & Conditions</a>
+          <a href="#" class="text-muted small">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- BACK TO TOP BUTTON --- -->
+  <button id="back-to-top" class="back-to-top" title="Scroll back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Unified scripts -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Grid Dynamic loading script specific to index.html -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load initial products array into featured section
+      loadGrid(products.slice(0, 4));
+
+      // Dynamic Flash Sale Timer Logic (24 hours looping countdown)
+      const hoursEl = document.getElementById('timer-hours');
+      const minsEl = document.getElementById('timer-mins');
+      const secsEl = document.getElementById('timer-secs');
+      
+      const updateTimer = () => {
+        const now = new Date();
+        const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+        const timeDiff = endOfDay - now;
+        
+        if (timeDiff <= 0) {
+          // Reset
+          hoursEl.innerHTML = "24<span>Hrs</span>";
+          minsEl.innerHTML = "00<span>Min</span>";
+          secsEl.innerHTML = "00<span>Sec</span>";
+          return;
+        }
+
+        const hrs = Math.floor(timeDiff / (1000 * 60 * 60));
+        const mins = Math.floor((timeDiff / (1000 * 60)) % 60);
+        const secs = Math.floor((timeDiff / 1000) % 60);
+
+        hoursEl.innerHTML = String(hrs).padStart(2, '0') + "<span>Hrs</span>";
+        minsEl.innerHTML = String(mins).padStart(2, '0') + "<span>Min</span>";
+        secsEl.innerHTML = String(secs).padStart(2, '0') + "<span>Sec</span>";
+      };
+      
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    });
+
+    function loadGrid(items) {
+      const grid = document.getElementById('home-product-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      items.forEach(product => {
+        const discountBadge = product.badge ? `<span class="product-card-badge">${product.badge}</span>` : '';
+        const inWishlist = typeof CartSystem !== 'undefined' ? CartSystem.isInWishlist(product.id) : false;
+        const heartClass = inWishlist ? 'fa-solid fa-heart active text-danger' : 'fa-regular fa-heart';
+        
+        const cardHTML = `
+          <div class="col-lg-3 col-md-6 col-sm-6" data-aos="zoom-in">
+            <div class="product-card">
+              <div class="product-card-img-wrapper">
+                ${discountBadge}
+                <button class="product-card-wishlist ${inWishlist ? 'active' : ''}" onclick="toggleWish(event, '${product.id}')" aria-label="Toggle Wishlist">
+                  <i class="${heartClass}"></i>
+                </button>
+                <img src="${product.image}" class="product-card-img" alt="${product.name}">
+                <div class="product-card-actions">
+                  <a href="product-details.html?id=${product.id}" class="btn btn-warning btn-sm fw-bold rounded-2 px-3"><i class="fas fa-eye me-1"></i> View</a>
+                  <button class="btn btn-primary btn-sm fw-bold rounded-2 px-3" onclick="CartSystem.addToCart('${product.id}')"><i class="fas fa-cart-plus me-1"></i> Add</button>
+                </div>
+              </div>
+              <div class="product-card-body">
+                <div class="rating-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                  <span class="text-muted extra-small ms-1">(${product.reviewCount})</span>
+                </div>
+                <h4 class="product-card-title text-white"><a href="product-details.html?id=${product.id}">${product.name}</a></h4>
+                <p class="product-card-brand">${product.brand}</p>
+                <div class="product-card-prices">
+                  <span class="product-card-price-new">$${product.discountPrice || product.originalPrice}</span>
+                  ${product.discountPrice ? `<span class="product-card-price-old">$${product.originalPrice}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    function toggleWish(e, id) {
+      e.preventDefault();
+      e.stopPropagation();
+      const added = CartSystem.toggleWishlist(id);
+      const btn = e.currentTarget;
+      const icon = btn.querySelector('i');
+      if (added) {
+        btn.classList.add('active');
+        icon.className = 'fa-solid fa-heart active text-danger';
+      } else {
+        btn.classList.remove('active');
+        icon.className = 'fa-regular fa-heart';
+      }
+    }
+
+    function filterCatalog(type) {
+      // Toggle tab classes
+      document.getElementById('tab-featured').classList.remove('active');
+      document.getElementById('tab-new').classList.remove('active');
+      document.getElementById('tab-sale').classList.remove('active');
+
+      if (type === 'featured') {
+        document.getElementById('tab-featured').classList.add('active');
+        loadGrid(products.slice(0, 4));
+      } else if (type === 'new') {
+        document.getElementById('tab-new').classList.add('active');
+        // Let's filter items with "New" badge or just slice different range
+        const newItems = products.filter(p => p.badge === 'New' || p.badge === 'Futuristic').concat(products).slice(0, 4);
+        loadGrid(newItems.slice(0, 4));
+      } else if (type === 'sale') {
+        document.getElementById('tab-sale').classList.add('active');
+        const bestSellers = products.filter(p => p.badge === 'Best Seller' || p.badge === 'Popular').concat(products).slice(0, 4);
+        loadGrid(bestSellers.slice(0, 4));
+      }
+    }
+  </script>
+</body>
+</html>

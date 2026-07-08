@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | Orders Tracking & History</title>
+  <meta name="description" content="Track your delivery stages and view invoice documentation history.">
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Invoice print template style overrides */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #invoice-print-area, #invoice-print-area * {
+        visibility: visible;
+      }
+      #invoice-print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: black !important;
+      }
+      .btn, .navbar, .footer-premium {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="loader-wrapper">
+    <div class="loader-spinner"></div>
+    <div class="text-white mt-3 font-monospace small glow-text">A E T H E R . L U X U R Y</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top premium-glass">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+        <span class="brand-font fw-bold fs-3 text-white tracking-wider glow-text">AETHER</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" id="mobile-sidebar-toggle" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="products.html">Products</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="services.html">Services</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="gallery.html">Gallery</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium active" href="orders.html">Orders</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="about.html">About</a></li>
+          <li class="nav-item nav-item-animated"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-sun"></i></button>
+          <a href="products.html?filter=wishlist" class="nav-icon-btn"><i class="far fa-heart"></i><span class="badge-counter wishlist-badge" style="display:none;">0</span></a>
+          <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge-counter cart-badge" style="display:none;">0</span></a>
+          <a href="orders.html" class="nav-icon-btn active"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay"></div>
+  <div id="mobile-sidebar" class="mobile-sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <a class="d-flex align-items-center text-white" href="index.html"><i class="fa-solid fa-gem text-warning me-2 fs-4"></i><span class="brand-font fw-bold fs-3 text-white">AETHER</span></a>
+        <button id="mobile-sidebar-close" class="btn text-white fs-4"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="list-unstyled mb-5">
+        <li class="py-2"><a href="index.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Home</a></li>
+        <li class="py-2"><a href="products.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Products</a></li>
+        <li class="py-2"><a href="services.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Services</a></li>
+        <li class="py-2"><a href="gallery.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Gallery</a></li>
+        <li class="py-2"><a href="orders.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded active text-warning">Orders</a></li>
+        <li class="py-2"><a href="about.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">About</a></li>
+        <li class="py-2"><a href="contact.html" class="fs-4 text-white hover-bg-glass d-block p-2 rounded">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-center text-muted small">&copy; 2026 Aether Inc.</div>
+  </div>
+
+  <!-- Orders Tracking Section -->
+  <section class="py-5 mt-5">
+    <div class="container pt-4">
+      <h1 class="display-4 fw-bold text-white mb-5">Orders Concierge</h1>
+
+      <div class="row g-5">
+        <!-- Tracking Dashboard -->
+        <div class="col-lg-8">
+          <div id="active-tracker-container">
+            <!-- Render active order details or tracking details here -->
+          </div>
+          
+          <div id="invoice-print-area" class="d-none">
+            <!-- Printing template for Invoice -->
+          </div>
+        </div>
+
+        <!-- History sidebar -->
+        <div class="col-lg-4" data-aos="fade-left">
+          <div class="premium-card premium-glass p-4 border border-secondary-subtle">
+            <h4 class="text-white mb-4">Orders History</h4>
+            <div class="d-flex flex-column gap-3" id="orders-history-list" style="max-height: 500px; overflow-y: auto;">
+              <!-- History entries loaded from localStorage -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Order Cancel details confirmation -->
+  <div class="modal fade" id="cancelConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content premium-glass border border-secondary text-white bg-dark bg-opacity-75">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title">Cancel Order</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-secondary small">
+          Are you sure you wish to cancel this active order? This action cannot be undone.
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Keep Order</button>
+          <button type="button" class="btn btn-danger btn-sm" id="confirm-cancel-btn" onclick="executeCancel()">Cancel Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-premium text-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center mb-4 text-white" href="index.html">
+            <i class="fa-solid fa-gem text-warning me-2 fs-4"></i>
+            <span class="brand-font fw-bold fs-3 text-white tracking-widest">AETHER</span>
+          </a>
+          <p class="text-muted small">Design-first e-commerce supplying hand-crafted tech, luxury acoustics, premium mechanical keyboards, and architectural furniture pieces.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html?category=Audio" class="footer-link">Audio Devices</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html" class="footer-link">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-4 text-uppercase font-monospace tracking-widest text-warning small">Concierge support</h5>
+          <p class="text-white small fw-bold"><i class="fa-solid fa-phone text-warning me-2"></i> +1 (800) 900-5000</p>
+        </div>
+      </div>
+      <hr class="my-5 border-secondary-subtle">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-muted small">&copy; 2026 Aether Luxury. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Unified state -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let activeTrackId = '';
+    let selectedOrder = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load history sidebar
+      renderHistoryList();
+
+      // Read active tracking order ID from URL or pick first order
+      const params = new URLSearchParams(window.location.search);
+      let trackId = params.get('track');
+      
+      const orders = CartSystem.getOrders();
+      if (!trackId && orders.length > 0) {
+        trackId = orders[0].id;
+      }
+
+      if (trackId) {
+        selectOrder(trackId);
+      } else {
+        renderNoOrdersState();
+      }
+    });
+
+    function renderHistoryList() {
+      const orders = CartSystem.getOrders();
+      const listContainer = document.getElementById('orders-history-list');
+      listContainer.innerHTML = '';
+
+      if (orders.length === 0) {
+        listContainer.innerHTML = `<div class="text-muted small text-center py-4">No order logs found.</div>`;
+        return;
+      }
+
+      orders.forEach(order => {
+        const itemNames = order.items.map(i => i.name).join(', ');
+        const badgeColor = order.status === 'Cancelled' ? 'bg-danger' : 'bg-primary';
+
+        const historyItemHTML = `
+          <div class="p-3 border border-secondary-subtle rounded-3 hover-bg-glass cursor-pointer ${order.id === activeTrackId ? 'bg-secondary bg-opacity-25' : ''}" onclick="selectOrder('${order.id}')">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="text-white small fw-bold">${order.id}</span>
+              <span class="badge ${badgeColor} extra-small">${order.status}</span>
+            </div>
+            <div class="text-muted extra-small text-truncate mb-2" style="max-width: 250px;">${itemNames}</div>
+            <div class="d-flex justify-content-between text-secondary extra-small">
+              <span>${order.date}</span>
+              <span class="text-warning fw-bold">$${order.calculations.total.toFixed(2)}</span>
+            </div>
+          </div>
+        `;
+        listContainer.insertAdjacentHTML('beforeend', historyItemHTML);
+      });
+    }
+
+    function selectOrder(orderId) {
+      activeTrackId = orderId;
+      const orders = CartSystem.getOrders();
+      selectedOrder = orders.find(o => o.id === orderId);
+
+      // Re-highlight history list
+      renderHistoryList();
+
+      if (!selectedOrder) {
+        renderNoOrdersState();
+        return;
+      }
+
+      // Render tracking details
+      renderTrackingDetail();
+    }
+
+    function renderNoOrdersState() {
+      const container = document.getElementById('active-tracker-container');
+      container.innerHTML = `
+        <div class="premium-glass p-5 rounded border border-secondary text-center" data-aos="fade-right">
+          <i class="fa-solid fa-compass-drafting text-muted display-2 mb-4"></i>
+          <h3 class="text-white">No Order Tracked</h3>
+          <p class="text-secondary small mb-4">Please enter a valid tracking number or shop our collections.</p>
+          <a href="products.html" class="btn-premium-primary">Shop Collection</a>
+        </div>
+      `;
+    }
+
+    function renderTrackingDetail() {
+      const o = selectedOrder;
+      const container = document.getElementById('active-tracker-container');
+
+      // Timeline nodes setup
+      // We will trace which nodes are marked done based on status progress
+      const steps = ['Ordered', 'Processing', 'Shipped', 'Out for Delivery', 'Delivered'];
+      let activeIndex = steps.indexOf(o.status);
+      
+      // If status is Cancelled, show custom alerts
+      let alertMessageHTML = '';
+      if (o.status === 'Cancelled') {
+        alertMessageHTML = `
+          <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger p-3 mb-4 rounded-3 d-flex align-items-center">
+            <i class="fas fa-circle-xmark me-3 fs-4"></i>
+            <div>
+              <div class="fw-bold">Order Cancelled</div>
+              <div class="small">This order has been cancelled and refunded to the origin source.</div>
+            </div>
+          </div>
+        `;
+      } else {
+        alertMessageHTML = `
+          <div class="alert alert-warning border-0 bg-warning bg-opacity-10 text-warning p-3 mb-4 rounded-3 d-flex align-items-center">
+            <i class="fas fa-truck-ramp-box me-3 fs-4"></i>
+            <div>
+              <div class="fw-bold">Delivery Scheduled</div>
+              <div class="small">Estimated Delivery: <strong>${o.estimatedDelivery}</strong> via Priority Express.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Prepare items html
+      let itemsHTML = '';
+      o.items.forEach(item => {
+        itemsHTML += `
+          <div class="d-flex align-items-center justify-content-between py-2 border-bottom border-secondary-subtle">
+            <div class="d-flex align-items-center">
+              <img src="${item.image}" alt="${item.name}" style="width:50px; height:50px; object-fit:cover;" class="rounded border border-secondary me-3">
+              <div>
+                <h6 class="text-white small m-0">${item.name}</h6>
+                <small class="text-muted">Size: ${item.size} | Color: ${item.color.name}</small>
+              </div>
+            </div>
+            <div class="text-white small fw-bold">Qty: ${item.quantity} | $${(item.price * item.quantity).toFixed(2)}</div>
+          </div>
+        `;
+      });
+
+      // Status progress percentages
+      let progressPct = 0;
+      if (o.status === 'Cancelled') progressPct = 0;
+      else progressPct = (activeIndex / (steps.length - 1)) * 100;
+
+      container.innerHTML = `
+        <div class="premium-glass p-4 rounded-4 border border-secondary-subtle mb-4" data-aos="fade-right">
+          <div class="d-flex justify-content-between align-items-center flex-wrap mb-4 gap-2">
+            <div>
+              <span class="text-muted extra-small">TRACKING ID</span>
+              <h3 class="text-white m-0">${o.id}</h3>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm text-white" onclick="printInvoice()"><i class="fas fa-print me-1"></i> Print Invoice</button>
+              ${(o.status !== 'Delivered' && o.status !== 'Shipped' && o.status !== 'Cancelled') ? `
+              <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#cancelConfirmModal">Cancel Order</button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${alertMessageHTML}
+
+          <!-- Progress Bar Timeline -->
+          ${o.status !== 'Cancelled' ? `
+          <div class="my-5 tracking-wrapper px-4">
+            <div class="tracking-progress-line">
+              <div class="tracking-progress-fill" style="width: ${progressPct}%;"></div>
+            </div>
+            <div class="row text-center">
+              <div class="col tracking-step ${activeIndex >= 0 ? 'completed' : ''}">
+                <div class="tracking-dot"><i class="fas fa-check"></i></div>
+                <div class="text-white small fw-bold mt-2">Ordered</div>
+              </div>
+              <div class="col tracking-step ${activeIndex >= 1 ? 'completed' : ''}">
+                <div class="tracking-dot"><i class="fas fa-cogs"></i></div>
+                <div class="text-white small fw-bold mt-2">Processing</div>
+              </div>
+              <div class="col tracking-step ${activeIndex >= 2 ? 'completed' : ''}">
+                <div class="tracking-dot"><i class="fas fa-shipping-fast"></i></div>
+                <div class="text-white small fw-bold mt-2">Shipped</div>
+              </div>
+              <div class="col tracking-step ${activeIndex >= 3 ? 'completed' : ''}">
+                <div class="tracking-dot"><i class="fas fa-box"></i></div>
+                <div class="text-white small fw-bold mt-2">Route</div>
+              </div>
+              <div class="col tracking-step ${activeIndex >= 4 ? 'completed' : ''}">
+                <div class="tracking-dot"><i class="fas fa-home"></i></div>
+                <div class="text-white small fw-bold mt-2">Delivered</div>
+              </div>
+            </div>
+          </div>
+          ` : ''}
+
+          <!-- Delivery address detail summary -->
+          <div class="row g-4 mt-2">
+            <div class="col-md-6">
+              <h5 class="text-white small fw-bold mb-3">Delivery Address</h5>
+              <p class="text-secondary small m-0">
+                <strong>${o.billingDetails.name}</strong><br>
+                ${o.shippingAddress.address}<br>
+                ${o.shippingAddress.city}, ${o.shippingAddress.country}<br>
+                Zip: ${o.shippingAddress.zip}<br>
+                Contact: ${o.billingDetails.phone}
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h5 class="text-white small fw-bold mb-3">Payment Summary</h5>
+              <p class="text-secondary small m-0">
+                Gateway: <strong>${o.paymentMethod}</strong><br>
+                Total Charge: <strong class="text-warning">$${o.calculations.total.toFixed(2)}</strong><br>
+                Receipt Status: paid
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Items lists -->
+        <div class="premium-glass p-4 rounded-4 border border-secondary-subtle" data-aos="fade-right">
+          <h4 class="text-white mb-4">Cart Logistics</h4>
+          ${itemsHTML}
+        </div>
+      `;
+
+      // Set print area markup
+      setupInvoicePrintArea(o);
+    }
+
+    function executeCancel() {
+      const success = CartSystem.cancelOrder(activeTrackId);
+      if (success) {
+        // Hide modal
+        const modalEl = document.getElementById('cancelConfirmModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        modal.hide();
+
+        // Refresh details
+        selectOrder(activeTrackId);
+      }
+    }
+
+    function setupInvoicePrintArea(o) {
+      const printArea = document.getElementById('invoice-print-area');
+      
+      let itemsRowHTML = '';
+      o.items.forEach(item => {
+        itemsRowHTML += `
+          <tr>
+            <td>${item.name} (${item.size})</td>
+            <td class="text-center">${item.quantity}</td>
+            <td class="text-end">$${item.price.toFixed(2)}</td>
+            <td class="text-end">$${(item.price * item.quantity).toFixed(2)}</td>
+          </tr>
+        `;
+      });
+
+      printArea.innerHTML = `
+        <div class="p-5 bg-white text-dark" style="font-family: 'Inter', sans-serif;">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 class="fw-bold mb-0">AETHER LUXURY</h2>
+              <small>CONCIERGE RECEIPT STATEMENT</small>
+            </div>
+            <div class="text-end">
+              <h5 class="fw-bold mb-0">INVOICE</h5>
+              <small>${o.id}</small>
+            </div>
+          </div>
+          
+          <hr class="border-dark">
+
+          <div class="row mb-4">
+            <div class="col-6">
+              <strong>Billed To:</strong><br>
+              ${o.billingDetails.name}<br>
+              ${o.billingDetails.email}<br>
+              ${o.billingDetails.phone}
+            </div>
+            <div class="col-6 text-end">
+              <strong>Shipped To:</strong><br>
+              ${o.shippingAddress.address}<br>
+              ${o.shippingAddress.city}, ${o.shippingAddress.country}<br>
+              Zip: ${o.shippingAddress.zip}
+            </div>
+          </div>
+
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Product Description</th>
+                <th class="text-center" style="width:10%;">Qty</th>
+                <th class="text-end" style="width:20%;">Price</th>
+                <th class="text-end" style="width:20%;">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${itemsRowHTML}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="text-end">Subtotal</td>
+                <td class="text-end">$${o.calculations.subtotal.toFixed(2)}</td>
+              </tr>
+              ${o.calculations.discount > 0 ? `
+              <tr>
+                <td colspan="3" class="text-end">Discount (-20%)</td>
+                <td class="text-end">-$${o.calculations.discount.toFixed(2)}</td>
+              </tr>` : ''}
+              <tr>
+                <td colspan="3" class="text-end">Express Delivery</td>
+                <td class="text-end">$${o.calculations.shipping.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td colspan="3" class="text-end">Tax (8%)</td>
+                <td class="text-end">$${o.calculations.tax.toFixed(2)}</td>
+              </tr>
+              <tr class="table-secondary font-weight-bold">
+                <td colspan="3" class="text-end"><strong>Grand Total</strong></td>
+                <td class="text-end"><strong>$${o.calculations.total.toFixed(2)}</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="text-center mt-5">
+            <small class="text-muted">Thank you for your elite purchase with Aether. For concierge queries, call +1 (800) 900-5000.</small>
+          </div>
+        </div>
+      `;
+    }
+
+    function printInvoice() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
